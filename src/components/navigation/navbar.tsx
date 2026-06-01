@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Menu, X } from "lucide-react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
@@ -60,17 +59,15 @@ export function Navbar() {
             WDC
           </Link>
 
-          <Button
+          <button
             type="button"
-            variant="ghost"
-            size="icon"
-            className="text-zinc-300 hover:bg-zinc-900 hover:text-white md:hidden"
+            className="bg-transparent p-0 text-sm font-medium text-zinc-400 hover:text-zinc-300 md:hidden"
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             onClick={() => setIsMenuOpen((open) => !open)}
           >
-            {isMenuOpen ? <X /> : <Menu />}
-          </Button>
+            {isMenuOpen ? "Close" : "Menu"}
+          </button>
 
           <div className="hidden flex-col items-center md:flex">
             <div className="flex items-center gap-5">
