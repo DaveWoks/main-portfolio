@@ -43,6 +43,11 @@ export function Navbar() {
     }
   }
 
+  function handleContactClick() {
+    setIsMenuOpen(false)
+    navigate("/contact")
+  }
+
   return (
     <header className="sticky top-0 z-50 bg-black backdrop-blur-xl">
       <Container>
@@ -114,6 +119,7 @@ export function Navbar() {
           <Button
             size="sm"
             className="mt-3 hidden bg-[#3B82F6] text-white hover:bg-[#2563EB] md:inline-flex"
+            onClick={handleContactClick}
           >
             Let&apos;s Talk
           </Button>
@@ -173,7 +179,7 @@ export function Navbar() {
                 <Button
                   size="sm"
                   className="bg-[#3B82F6] text-white hover:bg-[#2563EB]"
-                  onClick={() => setIsMenuOpen(false)}
+                  onClick={handleContactClick}
                 >
                   Let&apos;s Talk
                 </Button>
