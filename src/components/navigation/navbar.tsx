@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Menu, X } from "lucide-react"
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/layout/container"
@@ -16,22 +17,21 @@ const audiences = ["Recruiters", "Engineers", "Clients", "Businesses"]
 const storedAudienceKey = "portfolio-audience"
 
 export function Navbar() {
-  const [audience, setAudience] = useState("")
+  const [audience, setAudience] = useState(() => {
+    const storedAudience =
+      typeof window !== "undefined"
+        ? window.sessionStorage.getItem(storedAudienceKey)
+        : null
+
+    return storedAudience && audiences.includes(storedAudience)
+      ? storedAudience
+      : ""
+  })
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const activePath = typeof window !== "undefined" ? window.location.pathname : "/"
+  const location = useLocation()
+  const navigate = useNavigate()
+  const activePath = location.pathname
   const isHomepage = activePath === "/"
-
-  useEffect(() => {
-    if (!isHomepage) {
-      return
-    }
-
-    const storedAudience = window.sessionStorage.getItem(storedAudienceKey)
-
-    if (storedAudience && audiences.includes(storedAudience)) {
-      setAudience(storedAudience)
-    }
-  }, [isHomepage])
 
   function handleAudienceClick(selectedAudience: string) {
     setAudience(selectedAudience)
@@ -39,7 +39,7 @@ export function Navbar() {
     setIsMenuOpen(false)
 
     if (!isHomepage) {
-      window.location.href = "/"
+      navigate("/")
     }
   }
 
@@ -47,13 +47,13 @@ export function Navbar() {
     <header className="sticky top-0 z-50 bg-black backdrop-blur-xl">
       <Container>
         <nav className="flex h-20 items-center justify-between md:h-28 md:items-start md:pt-7">
-          <a
-            href="#top"
+          <Link
+            to="/"
             className="text-base font-medium tracking-wide text-white md:pt-3"
             aria-label="Home"
           >
             WDC
-          </a>
+          </Link>
 
           <Button
             type="button"
@@ -77,9 +77,9 @@ export function Navbar() {
                 const isActive = activePath === item.href
 
                 return (
-                  <a
+                  <NavLink
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "relative text-sm font-medium text-zinc-400 transition-colors hover:text-white",
@@ -87,7 +87,7 @@ export function Navbar() {
                     )}
                   >
                     {item.label}
-                  </a>
+                  </NavLink>
                 )
               })}
             </div>
@@ -152,9 +152,9 @@ export function Navbar() {
                     const isActive = activePath === item.href
 
                     return (
-                      <a
+                      <NavLink
                         key={item.href}
-                        href={item.href}
+                        to={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setIsMenuOpen(false)}
                         className={cn(
@@ -163,7 +163,7 @@ export function Navbar() {
                         )}
                       >
                         {item.label}
-                      </a>
+                      </NavLink>
                     )
                   })}
                 </div>

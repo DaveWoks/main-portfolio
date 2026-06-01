@@ -1,6 +1,10 @@
+import { Route, Routes } from "react-router-dom"
+
 import { Navbar } from "@/components/navigation/navbar"
-import { AudienceSelector } from "@/components/sections/audience-selector"
-import { Hero } from "@/components/sections/hero"
+import { About } from "@/pages/about"
+import { Contact } from "@/pages/contact"
+import { Home } from "@/pages/home"
+import { Work } from "@/pages/work"
 
 export default function App() {
   return (
@@ -8,8 +12,12 @@ export default function App() {
       <Navbar />
 
       <main className="min-h-screen bg-black text-white">
-        <Hero />
-        <AudienceSelector />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
       </main>
     </>
   )
