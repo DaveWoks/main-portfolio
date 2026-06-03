@@ -43,9 +43,9 @@ export function FeaturedWorkPreview() {
               Work
             </p>
 
-            <div className="relative z-10 flex min-h-[360px] items-center justify-center text-center sm:min-h-[460px] lg:min-h-[500px]">
+            <div className="relative z-10 flex min-h-[280px] items-center justify-center text-center sm:min-h-[320px] lg:min-h-[360px]">
               <div className="mx-auto max-w-3xl">
-                <p className="mt-24 text-2xl font-semibold leading-tight text-white sm:mt-28 sm:text-3xl lg:mt-32">
+                <p className="mt-80 text-2xl font-semibold leading-tight text-white sm:mt-92 sm:text-3xl lg:mt-100">
                   Selected proof of product thinking, systems, and execution.
                 </p>
 
