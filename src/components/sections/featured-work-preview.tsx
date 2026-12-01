@@ -45,7 +45,7 @@ export function FeaturedWorkPreview() {
             {featuredProjects.map((project, index) => (
               <article
                 key={project.name}
-                className="grid gap-8 border-t border-line py-12 first:pt-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10"
+                className="grid gap-8 border-t border-line py-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10"
               >
                 <div className="aspect-[16/10] bg-surface-2">
                   <div className="flex h-full items-center justify-center border border-line text-sm text-content-muted">

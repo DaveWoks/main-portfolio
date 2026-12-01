@@ -14,12 +14,14 @@ export function Hero() {
           </p>
 
           <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-            Placeholder headline for a premium portfolio experience.
+            Complex businesses, made simple to use.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
-            This supporting text will be replaced with final portfolio copy. For
-            now, it describes the work, systems, and outcomes at a high level.
+            I&apos;m Dave Woks, a senior product designer. For over five years I&apos;ve
+            been the only designer in the room, working with founders and engineers
+            to turn messy operations in commerce, legal and digital identity into
+            products people understand from day one.
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
