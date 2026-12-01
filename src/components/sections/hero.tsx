@@ -6,7 +6,7 @@ export function Hero() {
     <section className="py-24 sm:py-32 lg:py-40">
       <Container>
         <div className="max-w-4xl">
-          <p className="text-sm font-medium uppercase tracking-[0.24em] text-zinc-500">
+          <p className="text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
             Portfolio introduction
           </p>
 
@@ -14,7 +14,7 @@ export function Hero() {
             Placeholder headline for a premium portfolio experience.
           </h1>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-zinc-400">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
             This supporting text will be replaced with final portfolio copy. For
             now, it describes the work, systems, and outcomes at a high level.
           </p>
@@ -26,7 +26,7 @@ export function Hero() {
 
             <Button
               variant="outline"
-              className="border-white/15 bg-transparent text-zinc-300 hover:bg-transparent hover:text-white"
+              className="border-line bg-transparent text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
               Let&apos;s Talk
             </Button>

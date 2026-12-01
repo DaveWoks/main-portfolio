@@ -13,7 +13,7 @@ export function SectionShell({ id, title, children }: SectionShellProps) {
     <section id={id} className="py-20 sm:py-24 lg:py-32">
       <Container>
         <div className="mb-10">
-          <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl">
             {title}
           </h2>
         </div>

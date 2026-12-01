@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
 import { Navbar } from "@/components/navigation/navbar"
+import { themeInitScript } from "@/lib/theme"
 
 import "./globals.css"
 
@@ -21,10 +22,13 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
-      <body>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="bg-page text-content-primary transition-colors duration-300 motion-reduce:transition-none">
         <Navbar />
-        <main className="min-h-screen bg-black text-white">{children}</main>
+        <main className="min-h-screen">{children}</main>
       </body>
     </html>
   )

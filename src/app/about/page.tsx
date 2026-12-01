@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <SectionShell id="about-page" title="About">
-      <p className="text-zinc-400">
+      <p className="text-content-secondary">
         Placeholder content.
       </p>
     </SectionShell>

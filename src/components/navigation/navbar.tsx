@@ -2,176 +2,91 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/layout/container"
-import { useAudience } from "@/hooks/use-audience"
-import { audiences, type Audience } from "@/lib/audiences"
-import { cn } from "@/lib/utils"
+import { AudiencePills } from "@/components/navigation/audience-pills"
+import { NavTabs } from "@/components/navigation/nav-tabs"
+import { ThemeToggle } from "@/components/navigation/theme-toggle"
 
-const navItems = [
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-]
+// The "View as" audience switcher is hidden for now. Set to true to bring it back.
+const showAudienceSwitcher = false
 
 export function Navbar() {
-  const { audience, selectAudience } = useAudience()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const router = useRouter()
-  const activePath = usePathname()
-  const isHomepage = activePath === "/"
 
-  function handleAudienceClick(selectedAudience: Audience) {
-    selectAudience(selectedAudience)
+  function closeMenu() {
     setIsMenuOpen(false)
-
-    if (!isHomepage) {
-      router.push("/")
-    }
-  }
-
-  function handleContactClick() {
-    setIsMenuOpen(false)
-    router.push("/contact")
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-black backdrop-blur-xl">
+    <header className="sticky top-0 z-50 bg-page transition-colors duration-300 motion-reduce:transition-none">
       <Container>
-        <nav className="flex h-20 items-center justify-between md:h-28 md:items-start md:pt-7">
+        <nav aria-label="Main" className="flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
-            className="text-base font-medium tracking-wide text-white md:pt-3"
+            className="rounded-sm text-base font-medium tracking-wide text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             aria-label="Home"
           >
             WDC
           </Link>
 
-          <button
-            type="button"
-            className="bg-transparent p-0 text-sm font-medium text-zinc-400 hover:text-zinc-300 md:hidden"
-            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((open) => !open)}
-          >
-            {isMenuOpen ? "Close" : "Menu"}
-          </button>
+          <div className="hidden flex-col items-center gap-2 md:flex">
+            <NavTabs orientation="horizontal" />
 
-          <div className="hidden flex-col items-center md:flex">
-            <div className="flex items-center gap-5">
-              <div className="rounded-t-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-zinc-400">
-                View as
-              </div>
-
-              {navItems.map((item) => {
-                const isActive = activePath === item.href
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "relative text-sm font-medium text-zinc-400 transition-colors hover:text-white",
-                      isActive && "text-white"
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                )
-              })}
-            </div>
-
-            <div className="-mt-1 flex items-center gap-1 rounded-lg bg-zinc-900 p-1">
-              {audiences.map((item) => (
-                <Button
-                  key={item}
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleAudienceClick(item)}
-                  className={
-                    isHomepage && audience === item
-                      ? "h-8 rounded-md bg-zinc-700 px-3 text-xs font-normal text-white hover:bg-zinc-700 hover:text-white"
-                      : "h-8 rounded-md px-3 text-xs font-normal text-zinc-500 hover:bg-transparent hover:text-zinc-300"
-                  }
-                >
-                  {item}
-                </Button>
-              ))}
-            </div>
+            {showAudienceSwitcher && <AudiencePills layout="row" />}
           </div>
 
-          <Button
-            size="sm"
-            className="mt-3 hidden bg-[#3B82F6] text-white hover:bg-[#2563EB] md:inline-flex"
-            onClick={handleContactClick}
-          >
-            Let&apos;s Talk
-          </Button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+
+            <Button
+              asChild
+              className="hidden h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:inline-flex"
+            >
+              <Link href="/contact">Let&apos;s Talk</Link>
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon-lg"
+              className="size-10 rounded-xl text-content-secondary hover:bg-surface-2 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:hidden"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setIsMenuOpen((open) => !open)}
+            >
+              {isMenuOpen ? (
+                <X className="size-5" strokeWidth={1.75} />
+              ) : (
+                <Menu className="size-5" strokeWidth={1.75} />
+              )}
+            </Button>
+          </div>
         </nav>
 
         {isMenuOpen && (
-          <div className="border-t border-white/10 py-5 md:hidden">
-            <div className="space-y-5">
+          <div id="mobile-menu" className="space-y-6 border-t border-line py-6 md:hidden">
+            {showAudienceSwitcher && (
               <div>
-                <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
-                  View As
+                <p className="mb-3 text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
+                  View as
                 </p>
-
-                <div className="grid grid-cols-2 gap-1 rounded-lg bg-zinc-900 p-1">
-                  {audiences.map((item) => (
-                    <Button
-                      key={item}
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => handleAudienceClick(item)}
-                      className={
-                        isHomepage && audience === item
-                          ? "h-8 w-full rounded-md bg-zinc-700 px-3 text-xs font-normal text-white hover:bg-zinc-700 hover:text-white"
-                          : "h-8 w-full rounded-md px-3 text-xs font-normal text-zinc-500 hover:bg-transparent hover:text-zinc-300"
-                      }
-                    >
-                      {item}
-                    </Button>
-                  ))}
-                </div>
+                <AudiencePills layout="grid" onSelect={closeMenu} />
               </div>
+            )}
 
-              <div className="border-t border-white/10 pt-5">
-                <div className="flex flex-col gap-4">
-                  {navItems.map((item) => {
-                    const isActive = activePath === item.href
+            <NavTabs orientation="vertical" onNavigate={closeMenu} />
 
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        aria-current={isActive ? "page" : undefined}
-                        onClick={() => setIsMenuOpen(false)}
-                        className={cn(
-                          "text-sm font-medium text-zinc-400 transition-colors hover:text-white",
-                          isActive && "text-white"
-                        )}
-                      >
-                        {item.label}
-                      </Link>
-                    )
-                  })}
-                </div>
-              </div>
-
-              <div className="border-t border-white/10 pt-5">
-                <Button
-                  size="sm"
-                  className="bg-[#3B82F6] text-white hover:bg-[#2563EB]"
-                  onClick={handleContactClick}
-                >
-                  Let&apos;s Talk
-                </Button>
-              </div>
-            </div>
+            <Button
+              asChild
+              className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
+              <Link href="/contact" onClick={closeMenu}>
+                Let&apos;s Talk
+              </Link>
+            </Button>
           </div>
         )}
       </Container>
