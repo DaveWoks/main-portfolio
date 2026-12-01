@@ -77,6 +77,16 @@ export default function AboutPage() {
                 <p className="mt-3 max-w-2xl text-base leading-7 text-content-secondary">
                   {item.summary}
                 </p>
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex min-h-10 items-center rounded-sm text-sm font-medium text-content-primary underline decoration-line underline-offset-4 transition-colors duration-200 hover:decoration-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
+                  >
+                    {item.link.label}
+                  </a>
+                )}
               </div>
             </li>
           ))}

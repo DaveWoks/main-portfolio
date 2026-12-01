@@ -8,11 +8,17 @@ export type ProcessStep = {
   description: string
 }
 
+export type ExperienceLink = {
+  label: string
+  href: string
+}
+
 export type ExperienceItem = {
   role: string
   organization: string
   period: string
   summary: string
+  link?: ExperienceLink
 }
 
 export const nowItems: NowItem[] = [
@@ -62,7 +68,8 @@ export const experience: ExperienceItem[] = [
     organization: "Enterprise Insight Solutions",
     period: "2021 to present",
     summary:
-      "Sole product designer, working directly with founders and engineers on Shoppa, a commerce management platform, and Deets, a digital identity platform.",
+      "Sole product designer, working directly with founders and engineers. I was the initial designer of Shoppa, a commerce management platform (under NDA), and now make sure its design stays aligned with business needs. I also led the end to end design of Deets, a digital identity platform.",
+    link: { label: "Visit shoppahq.com", href: "https://shoppahq.com" },
   },
   {
     role: "Lead Product Designer",
