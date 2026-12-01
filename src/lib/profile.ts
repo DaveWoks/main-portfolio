@@ -82,11 +82,12 @@ export const experience: ExperienceItem[] = [
     period: "Present",
     summary:
       "Leading end to end design of a legal technology platform and Matt, its AI legal assistant.",
+    link: { label: "Visit attornx.com", href: "https://attornx.com" },
   },
   {
     role: "Lead Product Designer",
     organization: "DC App",
-    period: "Dates to confirm",
+    period: "Other projects",
     summary:
       "Designed a church management platform, covering the member mobile app, the admin portal and its design system.",
   },

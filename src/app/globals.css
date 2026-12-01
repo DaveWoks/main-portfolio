@@ -161,3 +161,20 @@
     @apply font-sans;
     }
 }
+/* About page: the portrait and name shrink as the page scrolls, then stay pinned. */
+@keyframes about-portrait-shrink {
+  to {
+    transform: scale(0.72);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .about-portrait-shrink {
+      transform-origin: top center;
+      animation: about-portrait-shrink linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 60vh;
+    }
+  }
+}
