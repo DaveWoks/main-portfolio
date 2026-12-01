@@ -7,7 +7,7 @@ export function SiteFooter() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-content-muted">
-            &copy; {new Date().getFullYear()} Wokoma David C.
+            &copy; {new Date().getFullYear()} Dave Woks
           </p>
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {contactLinks.map((link) => (
