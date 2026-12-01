@@ -2,11 +2,12 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BriefcaseBusiness, Mail, UserRound } from "lucide-react"
+import { BriefcaseBusiness, House, Mail, UserRound } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 const navItems = [
+  { label: "Home", href: "/", icon: House },
   { label: "Work", href: "/work", icon: BriefcaseBusiness },
   { label: "About", href: "/about", icon: UserRound },
   { label: "Contact", href: "/contact", icon: Mail },
@@ -29,7 +30,8 @@ export function NavTabs({ orientation, onNavigate }: NavTabsProps) {
       )}
     >
       {navItems.map((item) => {
-        const isActive = activePath.startsWith(item.href)
+        const isActive =
+          item.href === "/" ? activePath === "/" : activePath.startsWith(item.href)
         const Icon = item.icon
 
         return (

@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 
@@ -20,13 +22,16 @@ export function Hero() {
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <Button>
-              View Work
+            <Button
+              asChild
+              className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
+              <Link href="/work">View my Work</Link>
             </Button>
 
             <Button
               variant="outline"
-              className="border-line bg-transparent text-content-secondary hover:bg-transparent hover:text-content-primary"
+              className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
               Let&apos;s Talk
             </Button>
