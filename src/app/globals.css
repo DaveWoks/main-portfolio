@@ -161,20 +161,35 @@
     @apply font-sans;
     }
 }
-/* About page: the portrait and name shrink as the page scrolls, then stay pinned. */
-@keyframes about-portrait-shrink {
-  to {
-    transform: scale(0.72);
-  }
+/* About page: always white, with very light guide lines, as in David's mockup. */
+.about-surface {
+    color-scheme: light;
+    --page: #FFFFFF;
+    --surface-1: #FFFFFF;
+    --surface-2: #F4F4F5;
+    --content-primary: #0A0A0A;
+    --content-secondary: #3F3F46;
+    --content-muted: #71717A;
+    --line: rgb(10 10 10 / 0.1);
+    --guide-line: rgb(10 10 10 / 0.07);
+    background-color: var(--page);
+    color: var(--content-primary);
+}
+
+/* The portrait, name and guide lines shrink together until the end of "woks" meets the shoulder, then stay pinned. */
+@keyframes about-stage-shrink {
+    to {
+        transform: scale(0.69);
+    }
 }
 
 @supports (animation-timeline: scroll()) {
-  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    .about-portrait-shrink {
-      transform-origin: top center;
-      animation: about-portrait-shrink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 60vh;
+    @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+        .about-stage-shrink {
+            transform-origin: left top;
+            animation: about-stage-shrink linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 14vw;
+        }
     }
-  }
 }
