@@ -2,27 +2,7 @@ import Link from "next/link"
 
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
-
-const featuredProjects = [
-  {
-    title: "Project One",
-    description:
-      "Placeholder description for a featured project and the problem it helped solve.",
-    outcome: "Outcome placeholder.",
-  },
-  {
-    title: "Project Two",
-    description:
-      "Placeholder description for a featured project and the product thinking behind it.",
-    outcome: "Outcome placeholder.",
-  },
-  {
-    title: "Project Three",
-    description:
-      "Placeholder description for a featured project and the system it improved.",
-    outcome: "Outcome placeholder.",
-  },
-]
+import { featuredProjects } from "@/lib/projects"
 
 export function FeaturedWorkPreview() {
   return (
@@ -64,7 +44,7 @@ export function FeaturedWorkPreview() {
           <div>
             {featuredProjects.map((project, index) => (
               <article
-                key={project.title}
+                key={project.name}
                 className="grid gap-8 border-t border-line py-12 first:pt-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10"
               >
                 <div className="aspect-[16/10] bg-surface-2">
@@ -76,25 +56,25 @@ export function FeaturedWorkPreview() {
                 <div className="flex flex-col justify-between gap-10 lg:py-2">
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-content-muted">
-                      Featured Case Study
+                      {project.category}
                     </p>
 
                     <h3 className="mt-4 text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl">
-                      {project.title}
+                      {project.name}
                     </h3>
 
                     <p className="mt-4 text-base leading-7 text-content-secondary">
-                      {project.description}
+                      {project.summary}
                     </p>
                   </div>
 
                   <div>
                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-content-muted">
-                      Outcome
+                      Status
                     </p>
 
                     <p className="mt-3 text-sm font-medium leading-6 text-content-primary">
-                      {project.outcome}
+                      {project.status}
                     </p>
                   </div>
                 </div>
