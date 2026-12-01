@@ -7,7 +7,8 @@
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: 'Geist Variable', sans-serif;
+    /* The Suisse trial files lack digits and some punctuation, so Geist fills those characters in. */
+    --font-sans: var(--font-suisse), 'Geist Variable', sans-serif;
     --color-page: var(--page);
     --color-surface-1: var(--surface-1);
     --color-surface-2: var(--surface-2);

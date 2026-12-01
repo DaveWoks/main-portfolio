@@ -1,10 +1,16 @@
 import Link from "next/link"
+import { connection } from "next/server"
 
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { contactEmailHref } from "@/lib/contact"
+import { pickHeroMessage } from "@/lib/hero-messages"
 
-export function Hero() {
+export async function Hero() {
+  // Waiting for the request makes the page render per visit, so each load can show a different message.
+  await connection()
+  const heroMessage = pickHeroMessage()
+
   return (
     <section className="py-24 sm:py-32 lg:py-40">
       <Container>
@@ -14,14 +20,11 @@ export function Hero() {
           </p>
 
           <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-            Complex businesses, made simple to use.
+            {heroMessage.headline}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
-            I&apos;m Dave Woks, a senior product designer. For over five years I&apos;ve
-            been the only designer in the room, working with founders and engineers
-            to turn messy operations in commerce, legal and digital identity into
-            products people understand from day one.
+            {heroMessage.supportingText}
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
