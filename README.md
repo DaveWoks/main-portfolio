@@ -1,6 +1,6 @@
-# Wokoma David, Portfolio
+# Dave Woks, Portfolio
 
-Personal portfolio of Wokoma David (Dave Woks), Senior Product Designer based in Abuja, Nigeria.
+Personal portfolio of Dave Woks (Wokoma David), Senior Product Designer based in Abuja, Nigeria.
 
 Live site: https://main-portfolio-eight-tawny.vercel.app/
 

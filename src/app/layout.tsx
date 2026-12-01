@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s | Wokoma David",
   },
   description:
-    "Portfolio of Wokoma David, a senior product designer shaping SaaS products with founders and engineering teams.",
+    "Portfolio of Dave Woks, a senior product designer shaping SaaS products with founders and engineering teams.",
 }
 
 type RootLayoutProps = {

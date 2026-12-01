@@ -8,7 +8,7 @@ import { experience, focusAreas } from "@/lib/profile"
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Wokoma David, a senior product designer working across commerce, digital identity and legal technology.",
+    "About Dave Woks, a senior product designer working across commerce, digital identity and legal technology.",
 }
 
 export default function AboutPage() {
@@ -19,7 +19,7 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:items-end lg:gap-16">
             <Image
               src="/images/wokoma-david.jpg"
-              alt="Portrait of Wokoma David"
+              alt="Portrait of Dave Woks"
               width={896}
               height={1114}
               priority
@@ -32,8 +32,11 @@ export default function AboutPage() {
                 About
               </p>
               <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl">
-                Wokoma David
+                Dave Woks
               </h1>
+              <p className="mt-4 text-base text-content-muted">
+                My full name is Wokoma David. You can call me Dave Woks.
+              </p>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
                 Senior Product Designer with over five years of experience designing SaaS products
                 across commerce, digital identity, and legal technology. I partner with founders and
