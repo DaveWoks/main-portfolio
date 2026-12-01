@@ -14,6 +14,8 @@ export function SiteFooter() {
               <li key={link.label}>
                 <a
                   href={link.href}
+                  target={link.isExternal ? "_blank" : undefined}
+                  rel={link.isExternal ? "noopener noreferrer" : undefined}
                   className="inline-flex min-h-10 items-center rounded-sm text-sm text-content-secondary transition-colors duration-200 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
                 >
                   {link.label}

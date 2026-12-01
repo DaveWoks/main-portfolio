@@ -1,6 +1,10 @@
+import { BriefcaseBusiness, MapPin, PenTool } from "lucide-react"
+import type { LucideIcon } from "lucide-react"
+
 export type NowItem = {
   label: string
   value: string
+  icon: LucideIcon
 }
 
 export type ProcessStep = {
@@ -25,9 +29,10 @@ export const nowItems: NowItem[] = [
   {
     label: "Currently",
     value: "Senior Product Designer at Enterprise Insight Solutions",
+    icon: BriefcaseBusiness,
   },
-  { label: "Designing", value: "SQ Office, Attornx and Doorade" },
-  { label: "Based in", value: "Abuja, Nigeria" },
+  { label: "Designing", value: "SQ Office, Attornx and Doorade", icon: PenTool },
+  { label: "Based in", value: "Abuja, Nigeria", icon: MapPin },
 ]
 
 export const processSteps: ProcessStep[] = [

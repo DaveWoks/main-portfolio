@@ -1,10 +1,16 @@
 import Link from "next/link"
+import { connection } from "next/server"
 
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { contactEmailHref } from "@/lib/contact"
+import { pickHeroMessage } from "@/lib/hero-messages"
 
-export function Hero() {
+export async function Hero() {
+  // Waiting for the request makes the page render per visit, so each load can show a different message.
+  await connection()
+  const heroMessage = pickHeroMessage()
+
   return (
     <section className="py-24 sm:py-32 lg:py-40">
       <Container>
@@ -14,12 +20,11 @@ export function Hero() {
           </p>
 
           <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-            Placeholder headline for a premium portfolio experience.
+            {heroMessage.headline}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
-            This supporting text will be replaced with final portfolio copy. For
-            now, it describes the work, systems, and outcomes at a high level.
+            {heroMessage.supportingText}
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
