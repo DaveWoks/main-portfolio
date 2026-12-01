@@ -23,12 +23,7 @@ export function NavTabs({ orientation, onNavigate }: NavTabsProps) {
   const isVertical = orientation === "vertical"
 
   return (
-    <ul
-      className={cn(
-        "flex gap-1 rounded-xl border border-line bg-surface-1 p-1",
-        isVertical && "flex-col"
-      )}
-    >
+    <ul className={cn("flex gap-1", isVertical && "flex-col")}>
       {navItems.map((item) => {
         const isActive =
           item.href === "/" ? activePath === "/" : activePath.startsWith(item.href)
@@ -41,8 +36,11 @@ export function NavTabs({ orientation, onNavigate }: NavTabsProps) {
               aria-current={isActive ? "page" : undefined}
               onClick={onNavigate}
               className={cn(
-                "flex h-10 items-center gap-2 rounded-lg border border-transparent px-4 text-sm font-medium text-content-secondary transition-colors duration-200 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none",
-                isActive && "border-line bg-surface-2 text-content-primary"
+                "relative flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-content-secondary transition-colors duration-200 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none",
+                isActive && "text-content-primary",
+                isActive &&
+                  !isVertical &&
+                  "after:absolute after:inset-x-3 after:-bottom-1 after:h-px after:bg-brand"
               )}
             >
               <Icon className="size-4" strokeWidth={1.75} aria-hidden="true" />

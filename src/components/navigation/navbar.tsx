@@ -21,7 +21,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-page transition-colors duration-300 motion-reduce:transition-none">
+    <header className="sticky top-0 z-50 border-b border-line bg-page/70 backdrop-blur-xl backdrop-saturate-150 transition-colors duration-300 motion-reduce:transition-none">
       <Container>
         <nav aria-label="Main" className="flex h-20 items-center justify-between gap-4">
           <Link
@@ -32,13 +32,13 @@ export function Navbar() {
             WDC
           </Link>
 
-          <div className="hidden flex-col items-center gap-2 md:flex">
-            <NavTabs orientation="horizontal" />
-
-            {showAudienceSwitcher && <AudiencePills layout="row" />}
-          </div>
-
           <div className="flex items-center gap-2">
+            <div className="hidden flex-col items-end gap-2 md:flex">
+              <NavTabs orientation="horizontal" />
+
+              {showAudienceSwitcher && <AudiencePills layout="row" />}
+            </div>
+
             <ThemeToggle />
 
             <Button
