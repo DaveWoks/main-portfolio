@@ -1,7 +1,6 @@
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
-
-const audiences = ["Recruiters", "Engineers", "Clients", "Businesses"]
+import { audiences } from "@/lib/audiences"
 
 export function AudienceSelector() {
   return (
