@@ -1,8 +1,13 @@
+"use client"
+
 import { useState } from "react"
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom"
+import Link from "next/link"
+import { usePathname, useRouter } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
 import { Container } from "@/components/layout/container"
+import { useAudience } from "@/hooks/use-audience"
+import { audiences, type Audience } from "@/lib/audiences"
 import { cn } from "@/lib/utils"
 
 const navItems = [
@@ -11,40 +16,25 @@ const navItems = [
   { label: "Contact", href: "/contact" },
 ]
 
-const audiences = ["Recruiters", "Engineers", "Clients", "Businesses"]
-
-const storedAudienceKey = "portfolio-audience"
-
 export function Navbar() {
-  const [audience, setAudience] = useState(() => {
-    const storedAudience =
-      typeof window !== "undefined"
-        ? window.sessionStorage.getItem(storedAudienceKey)
-        : null
-
-    return storedAudience && audiences.includes(storedAudience)
-      ? storedAudience
-      : ""
-  })
+  const { audience, selectAudience } = useAudience()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const location = useLocation()
-  const navigate = useNavigate()
-  const activePath = location.pathname
+  const router = useRouter()
+  const activePath = usePathname()
   const isHomepage = activePath === "/"
 
-  function handleAudienceClick(selectedAudience: string) {
-    setAudience(selectedAudience)
-    window.sessionStorage.setItem(storedAudienceKey, selectedAudience)
+  function handleAudienceClick(selectedAudience: Audience) {
+    selectAudience(selectedAudience)
     setIsMenuOpen(false)
 
     if (!isHomepage) {
-      navigate("/")
+      router.push("/")
     }
   }
 
   function handleContactClick() {
     setIsMenuOpen(false)
-    navigate("/contact")
+    router.push("/contact")
   }
 
   return (
@@ -52,7 +42,7 @@ export function Navbar() {
       <Container>
         <nav className="flex h-20 items-center justify-between md:h-28 md:items-start md:pt-7">
           <Link
-            to="/"
+            href="/"
             className="text-base font-medium tracking-wide text-white md:pt-3"
             aria-label="Home"
           >
@@ -79,9 +69,9 @@ export function Navbar() {
                 const isActive = activePath === item.href
 
                 return (
-                  <NavLink
+                  <Link
                     key={item.href}
-                    to={item.href}
+                    href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
                       "relative text-sm font-medium text-zinc-400 transition-colors hover:text-white",
@@ -89,7 +79,7 @@ export function Navbar() {
                     )}
                   >
                     {item.label}
-                  </NavLink>
+                  </Link>
                 )
               })}
             </div>
@@ -155,9 +145,9 @@ export function Navbar() {
                     const isActive = activePath === item.href
 
                     return (
-                      <NavLink
+                      <Link
                         key={item.href}
-                        to={item.href}
+                        href={item.href}
                         aria-current={isActive ? "page" : undefined}
                         onClick={() => setIsMenuOpen(false)}
                         className={cn(
@@ -166,7 +156,7 @@ export function Navbar() {
                         )}
                       >
                         {item.label}
-                      </NavLink>
+                      </Link>
                     )
                   })}
                 </div>

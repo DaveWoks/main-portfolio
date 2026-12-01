@@ -9,28 +9,28 @@ read and maintain. Follow every rule below. When a rule conflicts with a quick s
 ## 1. Project snapshot
 
 - Repo: github.com/DaveWoks/main-portfolio
-- Live site: https://davewoks.github.io/main-portfolio/ (GitHub Pages project site, sub-path hosting)
-- Stack: React 19, TypeScript, Vite 8, Tailwind CSS v4, shadcn/ui (radix-nova style), react-router-dom v7, lucide-react, Geist Variable font
-- NOT Next.js. There is no SSR, no `app/` folder, no server components. Do not suggest Next.js APIs.
-- Tailwind v4: there is no `tailwind.config.js`. Theme tokens live in `src/index.css` inside `@theme inline`.
+- Hosting: Vercel, deployed automatically from the `main` branch (preview URLs for other branches). GitHub Pages is no longer used.
+- Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui (radix-nova style), lucide-react, Geist Variable font.
+- Vite and react-router-dom were removed. Never import them or suggest Vite config.
+- Tailwind v4: no `tailwind.config.js`. PostCSS is set up in `postcss.config.mjs`; theme tokens live in `src/app/globals.css` inside `@theme inline`.
 - Path alias: `@/` maps to `src/`. Always import with `@/`, never with `../../`.
-- Deploy: GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`.
-  `vite.config.ts` has `base: "/main-portfolio/"`. Never remove it.
-- Build check: `npm run build` runs `tsc -b && vite build`. Code that fails this is not finished.
-- I use a Mac terminal. When I need to run something, give exact copy-paste commands.
+- Server components are the default. Add `"use client"` only to files that use state, effects, browser APIs, or event handlers.
+- Never create a `src/pages` folder. In Next.js it switches on the old Pages Router and breaks the App Router.
+- Build check: `npm run build` and `npm run lint` must both pass. Code that fails either is not finished.
+- I use a Mac terminal and VS Code. When I need to run something, give exact copy-paste commands.
 
 ### Folder map
 
 ```
 src/
+  app/            layout.tsx (Navbar, metadata, main), page.tsx (home), work/, about/, contact/ (each a page.tsx), globals.css
   components/
     ui/           shadcn primitives (button, card, dialog, input, dropdown-menu). Add via shadcn CLI.
     layout/       container.tsx, section-shell.tsx
-    navigation/   navbar.tsx
+    navigation/   navbar.tsx (client component)
     sections/     hero.tsx, audience-selector.tsx, featured-work-preview.tsx
-  pages/          home.tsx, work.tsx, about.tsx, contact.tsx
-  lib/            utils.ts (cn helper)
-  hooks/          custom hooks (alias exists in components.json; create the folder when needed)
+  hooks/          use-audience.ts
+  lib/            utils.ts (cn helper), audiences.ts (audience list and type)
 docs/             portfolio-vision, content-strategy, wireframes, design-system, implement-roadmap
 ```
 
@@ -165,7 +165,7 @@ Then write `bg-surface-1`, `bg-brand hover:bg-brand-hover`, never `bg-[#3B82F6]`
 - Use `import type { ReactNode } from "react"` for type-only imports.
 - Compose class names with `cn()` from `@/lib/utils`. Put conditional classes inside `cn`, not in template strings.
 - Icons come from `lucide-react` only.
-- Page-level files in `src/pages` assemble sections. Sections in `src/components/sections` hold layout and copy.
+- Route files in `src/app/<route>/page.tsx` assemble sections and use a default export (a Next.js requirement). Sections in `src/components/sections` hold layout and copy.
   Anything used twice becomes a shared component. Anything used once stays inline.
 - Content (copy, project data, audience lists) lives in typed constants outside JSX, never repeated in two files.
 - Imports order: React, third-party, `@/` imports, relative imports. Blank line between groups.
@@ -173,63 +173,36 @@ Then write `bg-surface-1`, `bg-brand hover:bg-brand-hover`, never `bg-[#3B82F6]`
 
 ---
 
-## 5. GitHub Pages rules (this has caused real bugs)
+## 5. Next.js and Vercel rules
 
-1. `base: "/main-portfolio/"` must stay in `vite.config.ts`.
-2. The app uses `BrowserRouter` in `src/main.tsx` without a `basename`. On the live sub-path site this makes routes
-   like `/work` resolve wrongly, and refreshing a deep link returns a 404. When touching routing, fix it by:
-   - setting `<BrowserRouter basename={import.meta.env.BASE_URL}>`, and
-   - handling refresh on deep links (a `public/404.html` redirect, or switching to `HashRouter`). Ask me which I prefer.
-3. Static files in `public/` are referenced with `import.meta.env.BASE_URL`, not a leading `/`.
-   Example: `` `${import.meta.env.BASE_URL}favicon.svg` ``. Images used in components are imported from `src/assets`.
-4. Never test only with `npm run dev`. Pages bugs show up in `npm run build && npm run preview`.
+1. Routes are folders: `src/app/<route>/page.tsx` with a default export. Every page exports `metadata` with its own `title` and `description`
+   (the layout adds the " | Dave" suffix through a title template). This is the main reason we moved to Next.js, so never skip it.
+2. Use `Link` from `next/link`, and `usePathname` or `useRouter` from `next/navigation`. Active nav state comes from `usePathname`.
+3. Browser APIs (`window`, `sessionStorage`) belong in client components, inside handlers or hooks, never at render time in a server component.
+   For browser-stored state read during render, follow the `useSyncExternalStore` pattern in `src/hooks/use-audience.ts` to avoid hydration mismatches.
+4. Photos use `next/image` with `width` and `height` (or `fill`) and meaningful `alt` text. Files in `public/` are referenced with a leading slash, for example `/favicon.svg`.
+5. SEO basics on every page: one `h1`, ordered headings, descriptive link text, real `alt` text. When the production domain is final, add `metadataBase`,
+   an Open Graph image, `src/app/sitemap.ts`, and `src/app/robots.ts`.
+6. Vercel deploys every push to `main` automatically. Test locally with `npm run build && npm run start`, not only `npm run dev`.
 
 ---
 
 ## 6. Hooks: when and how
 
 Write a custom hook when a component holds state, storage access, or an effect that has a name.
-Keep hooks in `src/hooks/`, one per file, named `use-something.ts`. Return a small, clear object.
+Keep hooks in `src/hooks/`, one per file, named `use-something.ts`, with `"use client"` at the top. Return a small, clear object.
+Do not create a hook for a single `useState`.
 
-Good example: the audience selector state, currently duplicated inside `navbar.tsx` (and the list is also
-duplicated in `audience-selector.tsx`). The clean version:
-
-```ts
-// src/lib/audiences.ts
-export const audiences = ["Recruiters", "Engineers", "Clients", "Businesses"] as const
-export type Audience = (typeof audiences)[number]
-```
+Existing example: `src/hooks/use-audience.ts` holds the selected audience, stored in `sessionStorage`.
+It uses `useSyncExternalStore`, so every component calling `useAudience()` stays in sync and the server render never mismatches the client.
+The audience list and its type live in `src/lib/audiences.ts`.
 
 ```ts
-// src/hooks/use-audience.ts
-import { useState } from "react"
-
-import { audiences, type Audience } from "@/lib/audiences"
-
-const storageKey = "portfolio-audience"
-
-function readStoredAudience(): Audience | null {
-  const storedValue = window.sessionStorage.getItem(storageKey)
-  return audiences.find((audience) => audience === storedValue) ?? null
-}
-
-export function useAudience() {
-  const [audience, setAudience] = useState<Audience | null>(readStoredAudience)
-
-  function selectAudience(nextAudience: Audience) {
-    setAudience(nextAudience)
-    window.sessionStorage.setItem(storageKey, nextAudience)
-  }
-
-  return { audience, selectAudience }
-}
+const { audience, selectAudience } = useAudience()
 ```
 
-Note: two components calling `useAudience()` do not share live state. When Phase 6 (audience mode switching) is built,
-lift this into a small React context provider so the navbar and page content stay in sync.
-
-Other hooks worth writing when needed: `useScrollReveal` (IntersectionObserver, Phase 7),
-`usePrefersReducedMotion`. Do not create a hook for a single `useState`.
+Other hooks worth writing when needed: `useScrollReveal` (IntersectionObserver, Phase 7), `usePrefersReducedMotion`.
+Note: `react-hooks/set-state-in-effect` is enforced by lint. Do not call `setState` synchronously inside `useEffect`.
 
 ---
 
@@ -273,7 +246,7 @@ export function FeaturedWork() {
 ### Card: typography leads, surface is quiet
 
 ```tsx
-import { Link } from "react-router-dom"
+import Link from "next/link"
 
 type ProjectCardProps = {
   title: string
@@ -285,7 +258,7 @@ type ProjectCardProps = {
 export function ProjectCard({ title, summary, outcome, href }: ProjectCardProps) {
   return (
     <Link
-      to={href}
+      href={href}
       className="block rounded-2xl border border-white/10 bg-surface-1 p-6 transition-colors duration-200 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none sm:p-8"
     >
       <h3 className="text-2xl font-semibold tracking-tight text-white">{title}</h3>
@@ -321,14 +294,15 @@ it for desktop and mobile. Do not copy the class strings a third time.
 
 ## 8. Known inconsistencies (fix only when you are already editing that file, and say so)
 
-- `App.tsx` uses `bg-black`; the design system background is `#0A0A0A`. New work uses the token, not pure black.
+- `layout.tsx` wraps pages in `bg-black`; the design system background is `#0A0A0A`. New work uses the token, not pure black.
 - Navbar hardcodes `bg-[#3B82F6]` and `hover:bg-[#2563EB]`. Replace with `bg-brand hover:bg-brand-hover` once tokens exist.
-- The audience list and the pill class strings are duplicated in `navbar.tsx` (desktop and mobile) and `audience-selector.tsx`.
+- The pill class strings are duplicated between the desktop and mobile audience switchers in `navbar.tsx`. Extract one `AudiencePills` component.
 - `SectionShell` headings top out at `text-4xl`; the spec says 40 to 56px, so add `sm:text-5xl`.
-- `index.css` has a `.dark` block and shadcn oklch tokens, but the `dark` class is never applied. The site is dark by
-  hardcoded utilities. Do not rely on `dark:` variants. If we unify later, set the shadcn tokens to the design system values.
+- `globals.css` has a `.dark` block and shadcn oklch tokens, but the `dark` class is never applied. The site is dark by
+  hardcoded utilities. Do not rely on `dark:` variants.
 - Hero and section copy are placeholders. Do not invent final copy; use clearly marked placeholder text unless I give copy.
-- `BrowserRouter` has no `basename` (see section 5).
+- Metadata title and description in `layout.tsx` are first drafts. Treat them as editable.
+- Unused leftovers from the Vite template may remain in `src/assets` (`react.svg`, `vite.svg`) and `README.md`. Remove only when asked.
 
 ---
 
@@ -350,4 +324,4 @@ git commit -m "Short, specific message"
 git push origin main
 ```
 
-Then tell me to watch the Actions tab until "Deploy to GitHub Pages" is green (about 2 minutes).
+Then tell me to watch the deployment in the Vercel dashboard (about 1 minute), and open the preview or production URL to confirm.

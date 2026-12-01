@@ -1,8 +1,14 @@
+import type { Metadata } from "next"
+
 import { SectionShell } from "@/components/layout/section-shell"
 
-export function About() {
+export const metadata: Metadata = {
+  title: "Work",
+}
+
+export default function WorkPage() {
   return (
-    <SectionShell id="about-page" title="About">
+    <SectionShell id="work-page" title="Work">
       <p className="text-zinc-400">
         Placeholder content.
       </p>

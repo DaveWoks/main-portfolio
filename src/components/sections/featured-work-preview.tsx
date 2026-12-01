@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom"
+import Link from "next/link"
 
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
@@ -104,7 +104,7 @@ export function FeaturedWorkPreview() {
 
           <div className="border-t border-white/10 pt-12">
             <Button asChild>
-              <Link to="/work">
+              <Link href="/work">
                 View All Work
               </Link>
             </Button>
