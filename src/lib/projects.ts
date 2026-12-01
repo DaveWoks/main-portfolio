@@ -38,7 +38,6 @@ export const shapedProducts: ShapedProduct[] = [
   { name: "SQ Office", category: "Placeholder category" },
   { name: "Attornx", category: "Legal technology" },
   { name: "Doorade", category: "Placeholder category" },
-  { name: "Shoppa", category: "Commerce management" },
   { name: "Deets", category: "Digital identity" },
   { name: "DC App", category: "Church management" },
 ]
