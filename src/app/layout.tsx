@@ -9,11 +9,11 @@ import "./globals.css"
 
 export const metadata: Metadata = {
   title: {
-    default: "David Wokoma | Senior Product Designer",
-    template: "%s | David Wokoma",
+    default: "Wokoma David | Senior Product Designer",
+    template: "%s | Wokoma David",
   },
   description:
-    "Portfolio of David Wokoma, a senior product designer shaping SaaS products with founders and engineering teams.",
+    "Portfolio of Wokoma David, a senior product designer shaping SaaS products with founders and engineering teams.",
 }
 
 type RootLayoutProps = {

@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/container"
 
 const testimonial = {
   quote:
-    "Placeholder founder quote. This will be replaced with a real testimonial about working with David.",
+    "Placeholder founder quote. This will be replaced with a real testimonial about working with Wokoma David.",
   name: "Founder name",
   title: "Founder, Company",
 }
