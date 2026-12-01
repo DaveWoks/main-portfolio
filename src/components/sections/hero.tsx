@@ -30,10 +30,11 @@ export function Hero() {
             </Button>
 
             <Button
+              asChild
               variant="outline"
               className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
-              Let&apos;s Talk
+              <Link href="/contact">Let&apos;s Talk</Link>
             </Button>
           </div>
         </div>
