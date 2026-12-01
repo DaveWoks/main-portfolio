@@ -9,6 +9,7 @@ import { Container } from "@/components/layout/container"
 import { AudiencePills } from "@/components/navigation/audience-pills"
 import { NavTabs } from "@/components/navigation/nav-tabs"
 import { ThemeToggle } from "@/components/navigation/theme-toggle"
+import { contactEmailHref } from "@/lib/contact"
 
 // The "View as" audience switcher is hidden for now. Set to true to bring it back.
 const showAudienceSwitcher = false
@@ -45,7 +46,7 @@ export function Navbar() {
               asChild
               className="hidden h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand md:inline-flex"
             >
-              <Link href="/contact">Let&apos;s Talk</Link>
+              <a href={contactEmailHref}>Let&apos;s Talk</a>
             </Button>
 
             <Button
@@ -83,9 +84,9 @@ export function Navbar() {
               asChild
               className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              <Link href="/contact" onClick={closeMenu}>
+              <a href={contactEmailHref} onClick={closeMenu}>
                 Let&apos;s Talk
-              </Link>
+              </a>
             </Button>
           </div>
         )}
