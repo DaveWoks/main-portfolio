@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
+import { contactEmailHref } from "@/lib/contact"
 
 export function Hero() {
   return (
@@ -9,7 +10,7 @@ export function Hero() {
       <Container>
         <div className="max-w-4xl">
           <p className="text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
-            Portfolio introduction
+            Senior Product Designer
           </p>
 
           <h1 className="mt-6 text-5xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
@@ -34,7 +35,7 @@ export function Hero() {
               variant="outline"
               className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
-              <Link href="/contact">Let&apos;s Talk</Link>
+              <a href={contactEmailHref}>Let&apos;s Talk</a>
             </Button>
           </div>
         </div>
