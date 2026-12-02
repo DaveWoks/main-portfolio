@@ -1,73 +1,62 @@
-# React + TypeScript + Vite
+# Dave Woks, Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio of Dave Woks (Wokoma David), Senior Product Designer based in Abuja, Nigeria.
 
-Currently, two official plugins are available:
+Live site: https://main-portfolio-eight-tawny.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- [Next.js 16](https://nextjs.org/) (App Router) and React 19
+- TypeScript
+- Tailwind CSS v4 (no `tailwind.config`; theme tokens live in `src/app/globals.css`)
+- [shadcn/ui](https://ui.shadcn.com/) primitives and [lucide-react](https://lucide.dev/) icons
+- Geist variable font
+- Hosted on [Vercel](https://vercel.com/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+Requires Node.js 20 or newer.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Then open http://localhost:3000.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the local dev server |
+| `npm run build` | Create a production build |
+| `npm run start` | Serve the production build locally |
+| `npm run lint` | Run ESLint |
+
+Before pushing, run `npm run lint` and `npm run build && npm run start`. Both must pass.
+
+## Project structure
+
 ```
+src/
+  app/              Routes: home (page.tsx), about, work, contact. Also layout, global styles and favicon
+  components/
+    layout/         Container, SectionShell, SiteFooter
+    navigation/     Navbar, nav tabs, theme toggle
+    sections/       Homepage sections (hero, featured work, products, process, testimonial, contact)
+    ui/             shadcn/ui primitives
+  hooks/            Client hooks (theme, audience)
+  lib/              Site content and helpers (projects, profile, contact links, utils)
+public/             Static files (images)
+docs/               Vision, content strategy, wireframes, design system, roadmap
+```
+
+Site copy and project data live in typed constants in `src/lib/`, not inside components.
+
+## Design system
+
+The design rules are in [`docs/design-system.md`](docs/design-system.md), and the build order is in [`docs/implement-roadmap.md`](docs/implement-roadmap.md). `CLAUDE.md` summarises both for AI assisted work.
+
+## Deployment
+
+Vercel deploys every push to `main` to production. Every other branch and pull request gets its own preview URL.
