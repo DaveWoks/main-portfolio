@@ -11,20 +11,29 @@ export const metadata: Metadata = {
     "About Dave Woks, a senior product designer working across commerce, digital identity and legal technology.",
 }
 
-// Positions are measured from David's mockup, as percentages of the portrait stage.
-const verticalGuideLines = ["13%", "34.15%", "55.2%", "71.1%", "85.65%"]
+// Positions are measured from David's mockups, as percentages of the portrait stage.
+const mobileVerticalGuideLines = ["13.5%", "49.25%", "85.2%"]
+const desktopVerticalGuideLines = ["13%", "34.15%", "55.2%", "71.1%", "85.65%"]
 const horizontalGuideLines = ["22.8%", "77.5%"]
 
 export default function AboutPage() {
   return (
     <div className="about-surface">
       <div className="relative">
-        <div className="about-stage-shrink @container relative aspect-[2000/1149] w-full overflow-hidden lg:sticky lg:top-20">
-          {verticalGuideLines.map((left) => (
+        <div className="about-stage-shrink @container relative aspect-[999/975] w-full overflow-hidden lg:sticky lg:top-20 lg:aspect-[2000/1149]">
+          {mobileVerticalGuideLines.map((left) => (
             <span
               key={left}
               aria-hidden="true"
-              className="absolute inset-y-0 w-px bg-[var(--guide-line)]"
+              className="absolute inset-y-0 w-px bg-[var(--guide-line)] lg:hidden"
+              style={{ left }}
+            />
+          ))}
+          {desktopVerticalGuideLines.map((left) => (
+            <span
+              key={left}
+              aria-hidden="true"
+              className="absolute inset-y-0 hidden w-px bg-[var(--guide-line)] lg:block"
               style={{ left }}
             />
           ))}
@@ -36,9 +45,11 @@ export default function AboutPage() {
               style={{ top }}
             />
           ))}
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-[var(--guide-line)]" />
 
-          <h1 className="absolute top-[22.15%] left-[9.25%] whitespace-nowrap text-[15.6cqw] font-bold lowercase leading-none tracking-[-0.085em] text-content-primary">
-            Dave Woks
+          <h1 className="absolute top-[20.8%] left-[8.5%] text-[35.5cqw] font-bold lowercase leading-[0.77] tracking-[-0.085em] text-content-primary lg:top-[22.15%] lg:left-[9.25%] lg:whitespace-nowrap lg:text-[15.6cqw] lg:leading-none">
+            <span className="block lg:inline">Dave</span>{" "}
+            <span className="block lg:inline">Woks</span>
           </h1>
 
           <Image
@@ -47,22 +58,24 @@ export default function AboutPage() {
             width={896}
             height={1066}
             priority
-            sizes="42vw"
-            className="absolute top-[14.6%] left-[13%] w-[42.2%]"
+            sizes="(min-width: 1024px) 42vw, 72vw"
+            className="absolute top-[14.6%] left-[13.5%] w-[71.7%] lg:left-[13%] lg:w-[42.2%]"
           />
 
-          <p className="absolute top-[9.66%] left-[34.15%] -translate-x-1/2 -translate-y-1/2 text-[max(0.75rem,1.3cqw)] font-medium uppercase tracking-[0.24em] text-content-muted">
+          <p className="absolute top-[9.66%] left-[49.25%] -translate-x-1/2 -translate-y-1/2 text-[max(0.75rem,1.3cqw)] font-medium uppercase tracking-[0.24em] text-content-muted lg:left-[34.15%]">
             About
           </p>
         </div>
 
-        <div className="px-5 pt-12 pb-20 sm:px-6 sm:pb-24 lg:relative lg:-mt-[57.45%] lg:mr-[7%] lg:ml-[58.6%] lg:px-0 lg:pt-[35%] lg:pb-32">
+        <div className="px-5 pt-8 pb-20 sm:px-6 sm:pb-24 lg:relative lg:-mt-[57.45%] lg:mr-[7%] lg:ml-[58.6%] lg:px-0 lg:pt-[35%] lg:pb-32">
           <section aria-label="Introduction">
             <p className="max-w-2xl text-base text-content-muted">
               My name is Wokoma David. You can call me{" "}
-              <strong className="font-semibold text-content-primary">Dave Woks.</strong>
+              <strong className="mt-1 block text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-content-primary lg:mt-0 lg:inline lg:text-base lg:font-semibold lg:leading-normal lg:tracking-normal">
+                Dave Woks.
+              </strong>
             </p>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-content-secondary">
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-content-secondary lg:mt-4">
               Senior Product Designer with over five years of experience designing SaaS products
               across commerce, digital identity, and legal technology. I partner with founders and
               engineering teams to turn complex business challenges into intuitive, scalable
