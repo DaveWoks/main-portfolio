@@ -32,7 +32,7 @@ export const nowItems: NowItem[] = [
     icon: BriefcaseBusiness,
   },
   { label: "Designing", value: "SQ Office, Attornx and Doorade", icon: PenTool },
-  { label: "Based in", value: "Abuja, Nigeria", icon: MapPin },
+  { label: "Based in", value: "AFRICA", icon: MapPin },
 ]
 
 export const processSteps: ProcessStep[] = [

@@ -32,7 +32,7 @@ export async function Hero() {
               asChild
               className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              <Link href="/work">View my Work</Link>
+              <a href={contactEmailHref}>Let&apos;s talk</a>
             </Button>
 
             <Button
@@ -40,7 +40,7 @@ export async function Hero() {
               variant="outline"
               className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
-              <a href={contactEmailHref}>Let&apos;s Talk</a>
+              <Link href="/work">View my work</Link>
             </Button>
           </div>
         </div>

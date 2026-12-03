@@ -7,7 +7,7 @@ export type FeaturedProject = {
 
 export type ShapedProduct = {
   name: string
-  category: string
+  logoSrc?: string
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -35,9 +35,13 @@ export const featuredProjects: FeaturedProject[] = [
 ]
 
 export const shapedProducts: ShapedProduct[] = [
-  { name: "SQ Office", category: "Placeholder category" },
-  { name: "Attornx", category: "Legal technology" },
-  { name: "Doorade", category: "Placeholder category" },
-  { name: "Deets", category: "Digital identity" },
-  { name: "DC App", category: "Church management" },
+  { name: "SQ Office" },
+  { name: "Attornx" },
+  { name: "Doorade" },
+  { name: "Deets" },
+  { name: "DC App" },
+  { name: "Nubliteco" },
+  { name: "Shoppa" },
+  { name: "DC Woji" },
+  { name: "Padi Square" },
 ]
