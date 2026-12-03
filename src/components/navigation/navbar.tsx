@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
@@ -27,10 +28,23 @@ export function Navbar() {
         <nav aria-label="Main" className="flex h-20 items-center justify-between gap-4">
           <Link
             href="/"
-            className="rounded-sm text-base font-medium tracking-wide text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             aria-label="Home"
           >
-            WDC
+            <Image
+              src="/logo-white.svg"
+              alt=""
+              width={456}
+              height={392}
+              className="h-11 w-auto sm:h-12 [[data-theme=light]_&]:hidden"
+            />
+            <Image
+              src="/logo-black.svg"
+              alt=""
+              width={456}
+              height={392}
+              className="hidden h-11 w-auto sm:h-12 [[data-theme=light]_&]:block"
+            />
           </Link>
 
           <div className="flex items-center gap-2">
