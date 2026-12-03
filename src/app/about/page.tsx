@@ -58,7 +58,7 @@ export default function AboutPage() {
             width={896}
             height={1066}
             priority
-            sizes="(min-width: 1440px) 608px, (min-width: 1024px) 42vw, 72vw"
+            sizes="(min-width: 1920px) 810px, (min-width: 1024px) 42vw, 72vw"
             className="absolute top-[14.6%] left-[13.5%] w-[71.7%] lg:left-[13%] lg:w-[42.2%]"
           />
 
