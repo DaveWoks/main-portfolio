@@ -16,6 +16,8 @@
     --color-content-secondary: var(--content-secondary);
     --color-content-muted: var(--content-muted);
     --color-line: var(--line);
+    --color-gutter: var(--gutter);
+    --color-gutter-name: var(--gutter-name);
     --color-brand: #3B82F6;
     --color-brand-hover: #2563EB;
     --color-sidebar-ring: var(--sidebar-ring);
@@ -56,6 +58,19 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    /* The whole site sits in one centred frame. Wider screens show the name gutters beside it. */
+    --container-frame: 90rem;
+    --breakpoint-frame: 90rem;
+    --animate-name-drift: name-drift linear infinite;
+
+    @keyframes name-drift {
+        from {
+            transform: translateX(-100%);
+        }
+        to {
+            transform: translateX(100vw);
+        }
+    }
 }
 
 :root {
@@ -103,6 +118,8 @@
     --content-secondary: #A1A1AA;
     --content-muted: #71717A;
     --line: rgb(255 255 255 / 0.1);
+    --gutter: #161618;
+    --gutter-name: #232326;
 }
 
 :root[data-theme="light"] {
@@ -114,6 +131,8 @@
     --content-secondary: #475569;
     --content-muted: #64748B;
     --line: rgb(15 23 42 / 0.1);
+    --gutter: #EDEDEF;
+    --gutter-name: #DCDCE0;
 }
 
 .dark {
@@ -189,7 +208,8 @@
             transform-origin: left top;
             animation: about-stage-shrink linear both;
             animation-timeline: scroll(root);
-            animation-range: 0 14vw;
+            /* 14 percent of the page frame, which stops growing at the frame width. */
+            animation-range: 0 calc(min(100vw, 90rem) * 0.14);
         }
     }
 }
