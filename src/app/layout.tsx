@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import localFont from "next/font/local"
 import type { ReactNode } from "react"
 
+import { NameGutters } from "@/components/layout/name-gutters"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { Navbar } from "@/components/navigation/navbar"
 import { themeInitScript } from "@/lib/theme"
@@ -39,9 +40,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="bg-page text-content-primary transition-colors duration-300 motion-reduce:transition-none">
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <SiteFooter />
+        <NameGutters />
+        <div className="mx-auto w-full max-w-frame bg-page transition-colors duration-300 motion-reduce:transition-none">
+          <Navbar />
+          <main className="min-h-screen">{children}</main>
+          <SiteFooter />
+        </div>
       </body>
     </html>
   )
