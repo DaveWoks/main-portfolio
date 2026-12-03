@@ -4,6 +4,7 @@ import type { ReactNode } from "react"
 
 import { NameGutters } from "@/components/layout/name-gutters"
 import { SiteFooter } from "@/components/layout/site-footer"
+import { FloatingNav } from "@/components/navigation/floating-nav"
 import { Navbar } from "@/components/navigation/navbar"
 import { themeInitScript } from "@/lib/theme"
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <Navbar />
           <main className="min-h-screen">{children}</main>
           <SiteFooter />
+          <FloatingNav />
         </div>
       </body>
     </html>
