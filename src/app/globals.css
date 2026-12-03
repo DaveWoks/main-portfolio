@@ -59,8 +59,8 @@
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
     /* The whole site sits in one centred frame. Wider screens show the name gutters beside it. */
-    --container-frame: 90rem;
-    --breakpoint-frame: 90rem;
+    --container-frame: 120rem;
+    --breakpoint-frame: 120rem;
     --animate-name-drift: name-drift linear infinite;
 
     @keyframes name-drift {
@@ -180,9 +180,14 @@
     @apply font-sans;
     }
 }
-/* About page: always white, with very light guide lines, as in David's mockup. */
+/* About page: follows the site theme, with very light guide lines. Light mode stays pure white, as in David's mockup. */
 .about-surface {
-    color-scheme: light;
+    --guide-line: rgb(255 255 255 / 0.07);
+    background-color: var(--page);
+    color: var(--content-primary);
+}
+
+:root[data-theme="light"] .about-surface {
     --page: #FFFFFF;
     --surface-1: #FFFFFF;
     --surface-2: #F4F4F5;
@@ -191,8 +196,6 @@
     --content-muted: #71717A;
     --line: rgb(10 10 10 / 0.1);
     --guide-line: rgb(10 10 10 / 0.07);
-    background-color: var(--page);
-    color: var(--content-primary);
 }
 
 /* The portrait, name and guide lines shrink together until the end of "woks" meets the shoulder, then stay pinned. */
@@ -209,7 +212,7 @@
             animation: about-stage-shrink linear both;
             animation-timeline: scroll(root);
             /* 14 percent of the page frame, which stops growing at the frame width. */
-            animation-range: 0 calc(min(100vw, 90rem) * 0.14);
+            animation-range: 0 calc(min(100vw, 120rem) * 0.14);
         }
     }
 }
