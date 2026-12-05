@@ -20,7 +20,7 @@ export const contactChatIntro = {
   eyebrow: "Contact",
   headline: "Tell David about your project.",
   supportingText:
-    "A few quick questions, one at a time. Think of it as texting, minus the awkward small talk and the three day wait for a reply.",
+    "A few quick questions, one at a time. Think of it as texting, minus the awkward small talk and the three day wait for a reply. 😉 Kidding! David replies quickly.",
 }
 
 export const projectTypeOther = "Other"
