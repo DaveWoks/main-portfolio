@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { Container } from "@/components/layout/container"
+import { FeaturedWorkCard } from "@/components/sections/featured-work-card"
 import { Button } from "@/components/ui/button"
 import { featuredProjects } from "@/lib/projects"
 
@@ -43,42 +44,11 @@ export function FeaturedWorkPreview() {
         <Container>
           <div>
             {featuredProjects.map((project, index) => (
-              <article
+              <FeaturedWorkCard
                 key={project.name}
-                className="grid gap-8 border-t border-line py-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10"
-              >
-                <div className="aspect-[16/10] bg-surface-2">
-                  <div className="flex h-full items-center justify-center border border-line text-sm text-content-muted">
-                    Visual placeholder {index + 1}
-                  </div>
-                </div>
-
-                <div className="flex flex-col justify-between gap-10 lg:py-2">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-content-muted">
-                      {project.category}
-                    </p>
-
-                    <h3 className="mt-4 text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl">
-                      {project.name}
-                    </h3>
-
-                    <p className="mt-4 text-base leading-7 text-content-secondary">
-                      {project.summary}
-                    </p>
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-content-muted">
-                      Status
-                    </p>
-
-                    <p className="mt-3 text-sm font-medium leading-6 text-content-primary">
-                      {project.status}
-                    </p>
-                  </div>
-                </div>
-              </article>
+                project={project}
+                visualNumber={index + 1}
+              />
             ))}
           </div>
 
