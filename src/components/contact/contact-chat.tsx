@@ -6,6 +6,7 @@ import { ChatComposer } from "@/components/contact/chat-composer"
 import { ChatMessageItem } from "@/components/contact/chat-message-item"
 import { ReviewForm } from "@/components/contact/review-form"
 import { ThankYou } from "@/components/contact/thank-you"
+import { TypedMessage } from "@/components/contact/typed-message"
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { useContactChat } from "@/hooks/use-contact-chat"
@@ -33,6 +34,8 @@ export function ContactChat() {
   const { status: sendStatus, failureReason, send } = useSendEnquiry()
   const {
     answers,
+    answerTimes,
+    reviewOpenedAt,
     answeredSteps,
     currentStep,
     activeStep,
@@ -40,19 +43,22 @@ export function ContactChat() {
     hasStarted,
     isComplete,
     isReviewing,
+    isLatestPromptRevealed,
     threadEnd,
     saveAnswer,
     replaceAnswers,
     startEditing,
     cancelEditing,
     openReview,
+    markLatestPromptRevealed,
   } = useContactChat(sendStatus)
 
   const isEditing = editingStepId !== null
   const isSending = sendStatus === "sending"
   const hasFailed = sendStatus === "failed"
   const canEditInChat = !isReviewing && !isSending
-  const isAskingToReview = isComplete && !isEditing && !isReviewing
+  const isAskingToReview = isComplete && !isEditing && !isReviewing && isLatestPromptRevealed
+  const canShowComposer = isEditing || isLatestPromptRevealed
   const failureMessage = hasFailed ? `${sendFailedMessage} (${failureReason})` : null
 
   function saveReviewAndSend(reviewedAnswers: ContactAnswers) {
@@ -67,7 +73,7 @@ export function ContactChat() {
           <h1 id="contact-chat-heading" className="sr-only">
             {contactChatIntro.headline}
           </h1>
-          <ThankYou />
+          <ThankYou visitorName={answers.fullName} visitorEmail={answers.email} />
         </Container>
       </section>
     )
@@ -83,7 +89,7 @@ export function ContactChat() {
             </p>
             <h1
               id="contact-chat-heading"
-              className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+              className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl lg:text-6xl"
             >
               {contactChatIntro.headline}
             </h1>
@@ -95,20 +101,34 @@ export function ContactChat() {
           <ol aria-label="Conversation" aria-live="polite" className="flex flex-col gap-8">
             {answeredSteps.map((step) => (
               <Fragment key={step.id}>
-                <ChatMessageItem author="david" text={step.question} />
+                <ChatMessageItem author="david">{step.question}</ChatMessageItem>
                 <ChatMessageItem
                   author="visitor"
-                  text={answers[step.id] || skippedAnswerText}
+                  sentAt={answerTimes[step.id]}
                   editLabel={step.label}
                   isBeingEdited={step.id === editingStepId}
                   onEdit={canEditInChat ? () => startEditing(step.id) : undefined}
-                />
+                >
+                  {answers[step.id] || skippedAnswerText}
+                </ChatMessageItem>
               </Fragment>
             ))}
-            {currentStep && <ChatMessageItem author="david" text={currentStep.question} />}
-            {isComplete && <ChatMessageItem author="david" text={reviewQuestion} />}
-            {isReviewing && <ChatMessageItem author="visitor" text={reviewYesLabel} />}
-            {failureMessage && !isReviewing && <ChatMessageItem author="david" text={failureMessage} />}
+            {currentStep && isLatestPromptRevealed && (
+              <ChatMessageItem author="david">{currentStep.question}</ChatMessageItem>
+            )}
+            {currentStep && !isLatestPromptRevealed && (
+              <TypedMessage key={currentStep.id} text={currentStep.question} onDone={markLatestPromptRevealed} />
+            )}
+            {isComplete && isLatestPromptRevealed && <ChatMessageItem author="david">{reviewQuestion}</ChatMessageItem>}
+            {isComplete && !isLatestPromptRevealed && (
+              <TypedMessage key="review" text={reviewQuestion} onDone={markLatestPromptRevealed} />
+            )}
+            {isReviewing && reviewOpenedAt && (
+              <ChatMessageItem author="visitor" sentAt={reviewOpenedAt}>
+                {reviewYesLabel}
+              </ChatMessageItem>
+            )}
+            {failureMessage && !isReviewing && <ChatMessageItem author="david">{failureMessage}</ChatMessageItem>}
           </ol>
 
           {isReviewing && (
@@ -121,7 +141,7 @@ export function ContactChat() {
           )}
 
           <div className={cn("flex flex-col gap-3 bg-page pt-2", !isReviewing && "sticky bottom-0 pb-24")}>
-            {activeStep && (
+            {activeStep && canShowComposer && (
               <ChatComposer
                 key={`${activeStep.id}-${isEditing}`}
                 step={activeStep}
