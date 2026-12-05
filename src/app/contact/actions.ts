@@ -1,7 +1,7 @@
 "use server"
 
 import { contactEmail } from "@/lib/contact"
-import { buildEnquirySubject, buildEnquiryText, contactSteps, findInvalidStep } from "@/lib/contact-chat"
+import { buildEnquirySubject, buildEnquiryText, contactSteps, findAnswerErrors } from "@/lib/contact-chat"
 import type { ContactAnswers } from "@/lib/contact-chat"
 
 export type SendEnquiryResult = { isSent: true } | { isSent: false; reason: string }
@@ -29,10 +29,10 @@ export async function sendEnquiry(answers: ContactAnswers): Promise<SendEnquiryR
   }
 
   const cleanAnswers = pickKnownAnswers(answers)
-  const invalidStep = findInvalidStep(cleanAnswers)
+  const answerErrors = findAnswerErrors(cleanAnswers)
 
-  if (invalidStep) {
-    return { isSent: false, reason: `Please check your ${invalidStep.label.toLowerCase()}.` }
+  if (Object.keys(answerErrors).length > 0) {
+    return { isSent: false, reason: "Some answers need checking." }
   }
 
   const request = {

@@ -4,8 +4,10 @@ import { useState } from "react"
 import type { FormEvent, KeyboardEvent } from "react"
 import { ArrowUp } from "lucide-react"
 
+import { BudgetField } from "@/components/contact/budget-field"
+import { ChoiceChips } from "@/components/contact/choice-chips"
 import { Button } from "@/components/ui/button"
-import { maxAnswerLength, validateAnswer } from "@/lib/contact-chat"
+import { defaultCurrency, formatBudget, maxAnswerLength, validateAnswer } from "@/lib/contact-chat"
 import type { ContactStep } from "@/lib/contact-chat"
 import { cn } from "@/lib/utils"
 
@@ -24,6 +26,17 @@ const errorId = "contact-chat-error"
 const secondaryButtonClassName =
   "h-10 rounded-xl px-3 text-sm text-content-secondary hover:bg-surface-1 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:hover:bg-surface-1"
 
+const fieldClassName =
+  "min-h-10 flex-1 bg-transparent px-2 py-2 text-base leading-6 text-content-primary outline-none placeholder:text-content-muted"
+
+function getStartingDraft(step: ContactStep, initialValue: string) {
+  if (step.inputKind === "budget" && initialValue === "") {
+    return formatBudget(defaultCurrency, "")
+  }
+
+  return initialValue
+}
+
 export function ChatComposer({
   step,
   initialValue,
@@ -32,7 +45,7 @@ export function ChatComposer({
   onSave,
   onCancelEdit,
 }: ChatComposerProps) {
-  const [draft, setDraft] = useState(initialValue)
+  const [draft, setDraft] = useState(getStartingDraft(step, initialValue))
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const hasError = errorMessage !== null
 
@@ -63,8 +76,55 @@ export function ChatComposer({
     }
   }
 
-  const fieldClassName =
-    "min-h-10 flex-1 bg-transparent px-2 py-2 text-base leading-6 text-content-primary outline-none placeholder:text-content-muted"
+  function renderField() {
+    if (step.inputKind === "budget") {
+      return (
+        <BudgetField
+          amountId={fieldId}
+          value={draft}
+          placeholder={step.placeholder}
+          hasError={hasError}
+          errorId={errorId}
+          shouldFocus={shouldFocus}
+          onChange={handleDraftChange}
+        />
+      )
+    }
+
+    if (step.inputKind === "longText") {
+      return (
+        <textarea
+          id={fieldId}
+          rows={3}
+          maxLength={maxAnswerLength}
+          value={draft}
+          autoFocus={shouldFocus}
+          aria-invalid={hasError}
+          aria-describedby={hasError ? errorId : undefined}
+          onChange={(event) => handleDraftChange(event.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder={step.placeholder}
+          className={cn(fieldClassName, "field-sizing-content max-h-48 resize-none")}
+        />
+      )
+    }
+
+    return (
+      <input
+        id={fieldId}
+        type={step.inputKind}
+        maxLength={maxAnswerLength}
+        value={draft}
+        autoFocus={shouldFocus}
+        autoComplete={step.autoComplete}
+        aria-invalid={hasError}
+        aria-describedby={hasError ? errorId : undefined}
+        onChange={(event) => handleDraftChange(event.target.value)}
+        placeholder={step.placeholder}
+        className={fieldClassName}
+      />
+    )
+  }
 
   return (
     <div className="flex flex-col gap-3">
@@ -78,63 +138,25 @@ export function ChatComposer({
       )}
 
       {step.choices ? (
-        <ul aria-label={step.label} className="flex flex-wrap gap-2">
-          {step.choices.map((choice) => (
-            <li key={choice}>
-              <Button
-                type="button"
-                variant="outline"
-                autoFocus={shouldFocus && choice === step.choices?.[0]}
-                aria-pressed={choice === initialValue}
-                onClick={() => onSave(choice)}
-                className={cn(
-                  "h-10 rounded-xl border-line bg-surface-1 px-4 text-sm text-content-secondary hover:border-content-muted hover:bg-surface-2 hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand dark:border-line dark:bg-surface-1 dark:hover:bg-surface-2",
-                  choice === initialValue && "border-brand text-content-primary dark:border-brand"
-                )}
-              >
-                {choice}
-              </Button>
-            </li>
-          ))}
-        </ul>
+        <ChoiceChips
+          label={step.label}
+          choices={step.choices}
+          selectedChoice={initialValue}
+          shouldFocusFirst={shouldFocus}
+          onSelect={onSave}
+        />
       ) : (
         <form
           onSubmit={handleSubmit}
           noValidate
           className="flex items-end gap-2 rounded-2xl border border-line bg-surface-1 p-2 transition-colors duration-200 focus-within:border-brand motion-reduce:transition-none"
         >
-          <label htmlFor={fieldId} className="sr-only">
-            {step.label}
-          </label>
-          {step.inputKind === "longText" ? (
-            <textarea
-              id={fieldId}
-              rows={3}
-              maxLength={maxAnswerLength}
-              value={draft}
-              autoFocus={shouldFocus}
-              aria-invalid={hasError}
-              aria-describedby={hasError ? errorId : undefined}
-              onChange={(event) => handleDraftChange(event.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder={step.placeholder}
-              className={cn(fieldClassName, "field-sizing-content max-h-48 resize-none")}
-            />
-          ) : (
-            <input
-              id={fieldId}
-              type={step.inputKind}
-              maxLength={maxAnswerLength}
-              value={draft}
-              autoFocus={shouldFocus}
-              autoComplete={step.autoComplete}
-              aria-invalid={hasError}
-              aria-describedby={hasError ? errorId : undefined}
-              onChange={(event) => handleDraftChange(event.target.value)}
-              placeholder={step.placeholder}
-              className={fieldClassName}
-            />
+          {step.inputKind !== "budget" && (
+            <label htmlFor={fieldId} className="sr-only">
+              {step.label}
+            </label>
           )}
+          {renderField()}
           <Button
             type="submit"
             size="icon"

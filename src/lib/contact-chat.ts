@@ -1,6 +1,8 @@
 import { contactEmail } from "@/lib/contact"
 
-export type StepInputKind = "text" | "email" | "tel" | "longText" | "choices"
+export type StepInputKind = "text" | "email" | "tel" | "longText" | "choices" | "budget"
+
+export type ContactAnswers = Record<string, string>
 
 export type ContactStep = {
   id: string
@@ -11,9 +13,8 @@ export type ContactStep = {
   placeholder: string
   autoComplete?: string
   choices?: string[]
+  isShown?: (answers: ContactAnswers) => boolean
 }
-
-export type ContactAnswers = Record<string, string>
 
 export const contactChatIntro = {
   eyebrow: "Contact",
@@ -21,6 +22,9 @@ export const contactChatIntro = {
   supportingText:
     "Placeholder line explaining that a few quick questions help David understand the project before he replies.",
 }
+
+export const hasBudgetYes = "Yes"
+export const hasBudgetNo = "I do not know yet"
 
 export const contactSteps: ContactStep[] = [
   {
@@ -69,19 +73,22 @@ export const contactSteps: ContactStep[] = [
     choices: ["Website", "Online store", "Online advertising", "Brand identity", "Other"],
   },
   {
-    id: "budget",
-    label: "Estimated budget",
-    question: "What is your estimated budget in US dollars?",
+    id: "hasBudget",
+    label: "Estimated budget known",
+    question: "Do you have an estimated budget?",
     inputKind: "choices",
     isOptional: false,
     placeholder: "",
-    choices: [
-      "2,000 to 5,000",
-      "5,000 to 10,000",
-      "10,000 to 20,000",
-      "More than 20,000",
-      "I do not know yet",
-    ],
+    choices: [hasBudgetYes, hasBudgetNo],
+  },
+  {
+    id: "budget",
+    label: "Estimated budget",
+    question: "Great. What is your estimated budget? Pick your currency and enter an amount.",
+    inputKind: "budget",
+    isOptional: false,
+    placeholder: "5,000",
+    isShown: (answers) => answers.hasBudget === hasBudgetYes,
   },
   {
     id: "projectSummary",
@@ -93,23 +100,68 @@ export const contactSteps: ContactStep[] = [
   },
 ]
 
+export function getVisibleSteps(answers: ContactAnswers) {
+  return contactSteps.filter((step) => !step.isShown || step.isShown(answers))
+}
+
 export const skippedAnswerText = "Skipped"
 
 export const maxAnswerLength = 2000
 
-export const completionMessage =
-  "Placeholder message. Check your answers above, edit any of them, then send them to David."
+export const reviewQuestion =
+  "That is everything. Would you like to see your full answers and adjust any of them?"
 
-export const sentMessage =
-  "Placeholder thank you message confirming David has your details and will reply by email."
+export const reviewYesLabel = "Yes, Check and Edit"
+
+export const reviewNoLabel = "No, Submit"
+
+export const thankYouMessage = {
+  headline: "Sent. David has your message.",
+  supportingText:
+    "He will get back to you soon. Thanks for checking out the portfolio. We love you for it, and your taste in designers is clearly excellent.",
+}
 
 export const sendFailedMessage =
   "Sorry, your answers could not be sent. Please try again, or send them from your own email app."
 
+export const defaultCurrency = "USD"
+
+const currencyNames = new Intl.DisplayNames(["en"], { type: "currency" })
+
+export const currencyOptions = Intl.supportedValuesOf("currency").map((code) => ({
+  code,
+  name: currencyNames.of(code) ?? code,
+}))
+
+export function parseBudget(budget: string) {
+  const [currency, amount = ""] = budget.split(" ")
+
+  if (!currency) {
+    return { currency: defaultCurrency, amount: "" }
+  }
+
+  return { currency, amount }
+}
+
+export function formatBudget(currency: string, amount: string) {
+  return `${currency} ${amount.trim()}`
+}
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const telephonePattern = /^\+?[\d\s()-]{7,}$/
+const amountPattern = /^\d[\d,]*(\.\d+)?$/
 
 export function validateAnswer(step: ContactStep, answer: string) {
+  if (step.inputKind === "budget") {
+    const { amount } = parseBudget(answer)
+
+    if (!amountPattern.test(amount)) {
+      return "Please enter an amount using numbers, like 5,000."
+    }
+
+    return null
+  }
+
   if (answer === "") {
     return `Please add your ${step.label.toLowerCase()}.`
   }
@@ -122,7 +174,36 @@ export function validateAnswer(step: ContactStep, answer: string) {
     return "Please enter a valid phone number, using digits and an optional leading +."
   }
 
+  if (step.choices && !step.choices.includes(answer)) {
+    return "Please choose one of the options."
+  }
+
   return null
+}
+
+export function findAnswerErrors(answers: ContactAnswers) {
+  const errors: ContactAnswers = {}
+
+  for (const step of getVisibleSteps(answers)) {
+    const answer = answers[step.id] ?? ""
+
+    if (step.isOptional && answer === "") {
+      continue
+    }
+
+    if (answer.length > maxAnswerLength) {
+      errors[step.id] = "Please shorten this answer."
+      continue
+    }
+
+    const error = validateAnswer(step, answer)
+
+    if (error) {
+      errors[step.id] = error
+    }
+  }
+
+  return errors
 }
 
 export function buildEnquirySubject(answers: ContactAnswers) {
@@ -130,32 +211,12 @@ export function buildEnquirySubject(answers: ContactAnswers) {
 }
 
 export function buildEnquiryText(answers: ContactAnswers) {
-  const lines = contactSteps.map((step) => {
+  const lines = getVisibleSteps(answers).map((step) => {
     const answer = answers[step.id] || skippedAnswerText
     return `${step.label}: ${answer}`
   })
 
   return lines.join("\n")
-}
-
-export function findInvalidStep(answers: ContactAnswers) {
-  return contactSteps.find((step) => {
-    const answer = answers[step.id] ?? ""
-
-    if (step.isOptional && answer === "") {
-      return false
-    }
-
-    if (answer.length > maxAnswerLength) {
-      return true
-    }
-
-    if (step.choices && !step.choices.includes(answer)) {
-      return true
-    }
-
-    return validateAnswer(step, answer) !== null
-  })
 }
 
 export function buildContactEmailHref(answers: ContactAnswers) {

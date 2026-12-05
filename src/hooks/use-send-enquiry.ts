@@ -20,6 +20,7 @@ export function useSendEnquiry() {
 
       if (result.isSent) {
         setStatus("sent")
+        window.scrollTo({ top: 0 })
         return
       }
 

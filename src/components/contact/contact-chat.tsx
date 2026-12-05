@@ -4,6 +4,8 @@ import { Fragment } from "react"
 
 import { ChatComposer } from "@/components/contact/chat-composer"
 import { ChatMessageItem } from "@/components/contact/chat-message-item"
+import { ReviewForm } from "@/components/contact/review-form"
+import { ThankYou } from "@/components/contact/thank-you"
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { useContactChat } from "@/hooks/use-contact-chat"
@@ -11,13 +13,21 @@ import { useSendEnquiry } from "@/hooks/use-send-enquiry"
 import { contactEmail, contactEmailHref } from "@/lib/contact"
 import {
   buildContactEmailHref,
-  completionMessage,
   contactChatIntro,
+  reviewNoLabel,
+  reviewQuestion,
+  reviewYesLabel,
   sendFailedMessage,
-  sentMessage,
   skippedAnswerText,
 } from "@/lib/contact-chat"
+import type { ContactAnswers } from "@/lib/contact-chat"
 import { cn } from "@/lib/utils"
+
+const primaryButtonClassName =
+  "h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+
+const outlineButtonClassName =
+  "h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:bg-transparent"
 
 export function ContactChat() {
   const { status: sendStatus, failureReason, send } = useSendEnquiry()
@@ -29,16 +39,39 @@ export function ContactChat() {
     editingStepId,
     hasStarted,
     isComplete,
+    isReviewing,
     threadEnd,
     saveAnswer,
+    replaceAnswers,
     startEditing,
     cancelEditing,
+    openReview,
   } = useContactChat(sendStatus)
 
   const isEditing = editingStepId !== null
-  const isSent = sendStatus === "sent"
   const isSending = sendStatus === "sending"
-  const canSend = isComplete && !isEditing && !isSent
+  const hasFailed = sendStatus === "failed"
+  const canEditInChat = !isReviewing && !isSending
+  const isAskingToReview = isComplete && !isEditing && !isReviewing
+  const failureMessage = hasFailed ? `${sendFailedMessage} (${failureReason})` : null
+
+  function saveReviewAndSend(reviewedAnswers: ContactAnswers) {
+    replaceAnswers(reviewedAnswers)
+    send(reviewedAnswers)
+  }
+
+  if (sendStatus === "sent") {
+    return (
+      <section aria-labelledby="contact-chat-heading" className="py-20 sm:py-24 lg:py-32">
+        <Container>
+          <h1 id="contact-chat-heading" className="sr-only">
+            {contactChatIntro.headline}
+          </h1>
+          <ThankYou />
+        </Container>
+      </section>
+    )
+  }
 
   return (
     <section aria-labelledby="contact-chat-heading" className="py-20 sm:py-24 lg:py-32">
@@ -68,19 +101,26 @@ export function ContactChat() {
                   text={answers[step.id] || skippedAnswerText}
                   editLabel={step.label}
                   isBeingEdited={step.id === editingStepId}
-                  onEdit={isSent || isSending ? undefined : () => startEditing(step.id)}
+                  onEdit={canEditInChat ? () => startEditing(step.id) : undefined}
                 />
               </Fragment>
             ))}
             {currentStep && <ChatMessageItem author="david" text={currentStep.question} />}
-            {isComplete && <ChatMessageItem author="david" text={completionMessage} />}
-            {sendStatus === "failed" && (
-              <ChatMessageItem author="david" text={`${sendFailedMessage} (${failureReason})`} />
-            )}
-            {isSent && <ChatMessageItem author="david" text={sentMessage} />}
+            {isComplete && <ChatMessageItem author="david" text={reviewQuestion} />}
+            {isReviewing && <ChatMessageItem author="visitor" text={reviewYesLabel} />}
+            {failureMessage && !isReviewing && <ChatMessageItem author="david" text={failureMessage} />}
           </ol>
 
-          <div className="sticky bottom-0 flex flex-col gap-3 bg-page pt-2 pb-24">
+          {isReviewing && (
+            <ReviewForm
+              initialAnswers={answers}
+              isSending={isSending}
+              failureMessage={failureMessage}
+              onSubmit={saveReviewAndSend}
+            />
+          )}
+
+          <div className={cn("flex flex-col gap-3 bg-page pt-2", !isReviewing && "sticky bottom-0 pb-24")}>
             {activeStep && (
               <ChatComposer
                 key={`${activeStep.id}-${isEditing}`}
@@ -92,26 +132,25 @@ export function ContactChat() {
                 onCancelEdit={cancelEditing}
               />
             )}
-            {canSend && (
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            {isAskingToReview && (
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button type="button" variant="outline" onClick={openReview} className={outlineButtonClassName}>
+                  {reviewYesLabel}
+                </Button>
                 <Button
                   type="button"
                   disabled={isSending}
                   onClick={() => send(answers)}
-                  className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                  className={primaryButtonClassName}
                 >
-                  {isSending ? "Sending" : "Send to David"}
+                  {isSending ? "Sending" : reviewNoLabel}
                 </Button>
-                {sendStatus === "failed" && (
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary dark:bg-transparent"
-                  >
-                    <a href={buildContactEmailHref(answers)}>Send from my email app</a>
-                  </Button>
-                )}
               </div>
+            )}
+            {hasFailed && (
+              <Button asChild variant="outline" className={cn(outlineButtonClassName, "self-start")}>
+                <a href={buildContactEmailHref(answers)}>Send from my email app</a>
+              </Button>
             )}
             <p className="text-sm text-content-muted">
               Prefer email?{" "}
