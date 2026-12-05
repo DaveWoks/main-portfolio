@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react"
 
 import { contactSteps } from "@/lib/contact-chat"
+import type { SendStatus } from "@/hooks/use-send-enquiry"
 import type { ContactAnswers } from "@/lib/contact-chat"
 
-export function useContactChat() {
+// The thread scrolls to its end whenever a step changes or the send status changes.
+export function useContactChat(sendStatus: SendStatus) {
   const [answers, setAnswers] = useState<ContactAnswers>({})
   const [currentStepIndex, setCurrentStepIndex] = useState(0)
   const [editingStepId, setEditingStepId] = useState<string | null>(null)
@@ -24,7 +26,7 @@ export function useContactChat() {
     }
 
     threadEnd.current?.scrollIntoView({ block: "end" })
-  }, [currentStepIndex, hasStarted, editingStepId])
+  }, [currentStepIndex, hasStarted, editingStepId, sendStatus])
 
   function saveAnswer(answer: string) {
     if (!activeStep) {

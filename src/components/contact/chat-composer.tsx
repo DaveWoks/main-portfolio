@@ -5,7 +5,7 @@ import type { FormEvent, KeyboardEvent } from "react"
 import { ArrowUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { validateAnswer } from "@/lib/contact-chat"
+import { maxAnswerLength, validateAnswer } from "@/lib/contact-chat"
 import type { ContactStep } from "@/lib/contact-chat"
 import { cn } from "@/lib/utils"
 
@@ -110,6 +110,7 @@ export function ChatComposer({
             <textarea
               id={fieldId}
               rows={3}
+              maxLength={maxAnswerLength}
               value={draft}
               autoFocus={shouldFocus}
               aria-invalid={hasError}
@@ -123,6 +124,7 @@ export function ChatComposer({
             <input
               id={fieldId}
               type={step.inputKind}
+              maxLength={maxAnswerLength}
               value={draft}
               autoFocus={shouldFocus}
               autoComplete={step.autoComplete}

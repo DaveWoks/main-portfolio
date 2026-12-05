@@ -7,16 +7,20 @@ import { ChatMessageItem } from "@/components/contact/chat-message-item"
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { useContactChat } from "@/hooks/use-contact-chat"
+import { useSendEnquiry } from "@/hooks/use-send-enquiry"
 import { contactEmail, contactEmailHref } from "@/lib/contact"
 import {
   buildContactEmailHref,
   completionMessage,
   contactChatIntro,
+  sendFailedMessage,
+  sentMessage,
   skippedAnswerText,
 } from "@/lib/contact-chat"
 import { cn } from "@/lib/utils"
 
 export function ContactChat() {
+  const { status: sendStatus, failureReason, send } = useSendEnquiry()
   const {
     answers,
     answeredSteps,
@@ -29,9 +33,12 @@ export function ContactChat() {
     saveAnswer,
     startEditing,
     cancelEditing,
-  } = useContactChat()
+  } = useContactChat(sendStatus)
 
   const isEditing = editingStepId !== null
+  const isSent = sendStatus === "sent"
+  const isSending = sendStatus === "sending"
+  const canSend = isComplete && !isEditing && !isSent
 
   return (
     <section aria-labelledby="contact-chat-heading" className="py-20 sm:py-24 lg:py-32">
@@ -61,12 +68,16 @@ export function ContactChat() {
                   text={answers[step.id] || skippedAnswerText}
                   editLabel={step.label}
                   isBeingEdited={step.id === editingStepId}
-                  onEdit={() => startEditing(step.id)}
+                  onEdit={isSent || isSending ? undefined : () => startEditing(step.id)}
                 />
               </Fragment>
             ))}
             {currentStep && <ChatMessageItem author="david" text={currentStep.question} />}
             {isComplete && <ChatMessageItem author="david" text={completionMessage} />}
+            {sendStatus === "failed" && (
+              <ChatMessageItem author="david" text={`${sendFailedMessage} (${failureReason})`} />
+            )}
+            {isSent && <ChatMessageItem author="david" text={sentMessage} />}
           </ol>
 
           <div className="sticky bottom-0 flex flex-col gap-3 bg-page pt-2 pb-24">
@@ -81,13 +92,26 @@ export function ContactChat() {
                 onCancelEdit={cancelEditing}
               />
             )}
-            {isComplete && !isEditing && (
-              <Button
-                asChild
-                className="h-10 self-start rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
-              >
-                <a href={buildContactEmailHref(answers)}>Send to David</a>
-              </Button>
+            {canSend && (
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <Button
+                  type="button"
+                  disabled={isSending}
+                  onClick={() => send(answers)}
+                  className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                >
+                  {isSending ? "Sending" : "Send to David"}
+                </Button>
+                {sendStatus === "failed" && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary dark:bg-transparent"
+                  >
+                    <a href={buildContactEmailHref(answers)}>Send from my email app</a>
+                  </Button>
+                )}
+              </div>
             )}
             <p className="text-sm text-content-muted">
               Prefer email?{" "}

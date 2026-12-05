@@ -95,8 +95,16 @@ export const contactSteps: ContactStep[] = [
 
 export const skippedAnswerText = "Skipped"
 
+export const maxAnswerLength = 2000
+
 export const completionMessage =
-  "Placeholder thank you message. Check your answers above, edit any of them, then send them to David."
+  "Placeholder message. Check your answers above, edit any of them, then send them to David."
+
+export const sentMessage =
+  "Placeholder thank you message confirming David has your details and will reply by email."
+
+export const sendFailedMessage =
+  "Sorry, your answers could not be sent. Please try again, or send them from your own email app."
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const telephonePattern = /^\+?[\d\s()-]{7,}$/
@@ -117,14 +125,42 @@ export function validateAnswer(step: ContactStep, answer: string) {
   return null
 }
 
-export function buildContactEmailHref(answers: ContactAnswers) {
+export function buildEnquirySubject(answers: ContactAnswers) {
+  return `New project enquiry from ${answers.fullName}`
+}
+
+export function buildEnquiryText(answers: ContactAnswers) {
   const lines = contactSteps.map((step) => {
     const answer = answers[step.id] || skippedAnswerText
     return `${step.label}: ${answer}`
   })
 
-  const subject = `New project enquiry from ${answers.fullName}`
-  const body = lines.join("\n")
+  return lines.join("\n")
+}
 
-  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+export function findInvalidStep(answers: ContactAnswers) {
+  return contactSteps.find((step) => {
+    const answer = answers[step.id] ?? ""
+
+    if (step.isOptional && answer === "") {
+      return false
+    }
+
+    if (answer.length > maxAnswerLength) {
+      return true
+    }
+
+    if (step.choices && !step.choices.includes(answer)) {
+      return true
+    }
+
+    return validateAnswer(step, answer) !== null
+  })
+}
+
+export function buildContactEmailHref(answers: ContactAnswers) {
+  const subject = encodeURIComponent(buildEnquirySubject(answers))
+  const body = encodeURIComponent(buildEnquiryText(answers))
+
+  return `mailto:${contactEmail}?subject=${subject}&body=${body}`
 }
