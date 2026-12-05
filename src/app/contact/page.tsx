@@ -1,17 +1,13 @@
 import type { Metadata } from "next"
 
-import { SectionShell } from "@/components/layout/section-shell"
+import { ContactChat } from "@/components/contact/contact-chat"
 
 export const metadata: Metadata = {
   title: "Contact",
+  description:
+    "Ask David about his work, process, or availability, or start a conversation about a new project.",
 }
 
 export default function ContactPage() {
-  return (
-    <SectionShell id="contact-page" title="Contact">
-      <p className="text-content-secondary">
-        Placeholder content.
-      </p>
-    </SectionShell>
-  )
+  return <ContactChat />
 }
