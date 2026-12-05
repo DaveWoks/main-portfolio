@@ -1,4 +1,5 @@
-import { Pencil } from "lucide-react"
+import type { ReactNode } from "react"
+import { CheckCheck, Pencil } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -7,7 +8,8 @@ type ChatAuthor = "visitor" | "david"
 
 type ChatMessageItemProps = {
   author: ChatAuthor
-  text: string
+  children: ReactNode
+  sentAt?: string
   editLabel?: string
   isBeingEdited?: boolean
   onEdit?: () => void
@@ -15,7 +17,8 @@ type ChatMessageItemProps = {
 
 export function ChatMessageItem({
   author,
-  text,
+  children,
+  sentAt,
   editLabel,
   isBeingEdited = false,
   onEdit,
@@ -30,16 +33,21 @@ export function ChatMessageItem({
       )}
     >
       <p className="text-sm font-medium text-content-muted">{isVisitor ? "You" : "David"}</p>
-      <p
+      <div
         className={cn(
-          "max-w-[85%] whitespace-pre-wrap break-words text-base leading-7 sm:text-lg sm:leading-8",
-          isVisitor && "rounded-xl border border-transparent bg-surface-2 px-4 py-3 text-content-primary",
-          isBeingEdited && "border-brand",
-          !isVisitor && "text-content-secondary"
+          "max-w-[85%] whitespace-pre-wrap break-words text-base leading-7 text-content-primary sm:text-lg sm:leading-8",
+          isVisitor && "rounded-xl border border-transparent bg-surface-2 px-4 pt-3 pb-2",
+          isBeingEdited && "border-brand"
         )}
       >
-        {text}
-      </p>
+        {children}
+        {isVisitor && sentAt && (
+          <p className="mt-1 flex items-center justify-end gap-1 text-xs leading-5 text-content-muted">
+            <time>{sentAt}</time>
+            <CheckCheck className="size-4 text-brand" strokeWidth={2} aria-label="Delivered" />
+          </p>
+        )}
+      </div>
       {onEdit && (
         <Button
           type="button"

@@ -18,10 +18,12 @@ export type ContactStep = {
 
 export const contactChatIntro = {
   eyebrow: "Contact",
-  headline: "Placeholder headline inviting visitors to start a project.",
+  headline: "Tell David about your project.",
   supportingText:
-    "Placeholder line explaining that a few quick questions help David understand the project before he replies.",
+    "A few quick questions, one at a time. Think of it as texting, minus the awkward small talk and the three day wait for a reply.",
 }
+
+export const projectTypeOther = "Other"
 
 export const hasBudgetYes = "Yes"
 export const hasBudgetNo = "I do not know yet"
@@ -70,7 +72,24 @@ export const contactSteps: ContactStep[] = [
     inputKind: "choices",
     isOptional: false,
     placeholder: "",
-    choices: ["Website", "Online store", "Online advertising", "Brand identity", "Other"],
+    choices: [
+      "UI/UX design",
+      "Full product development (start to finish)",
+      "Website",
+      "Online store",
+      "Online advertising",
+      "Brand identity",
+      projectTypeOther,
+    ],
+  },
+  {
+    id: "projectTypeDetails",
+    label: "Other project type",
+    question: "Tell me a little about what you have in mind. This one is optional.",
+    inputKind: "text",
+    isOptional: true,
+    placeholder: "For example, a mobile app",
+    isShown: (answers) => answers.projectType === projectTypeOther,
   },
   {
     id: "hasBudget",
@@ -116,9 +135,10 @@ export const reviewYesLabel = "Yes, Check and Edit"
 export const reviewNoLabel = "No, Submit"
 
 export const thankYouMessage = {
-  headline: "Sent. David has your message.",
+  eyebrow: "Message delivered",
   supportingText:
-    "He will get back to you soon. Thanks for checking out the portfolio. We love you for it, and your taste in designers is clearly excellent.",
+    "Thanks for checking out the portfolio. We love you for it, and your taste in designers is clearly excellent.",
+  nextStep: "While you wait, have a look around the work. It does not bite.",
 }
 
 export const sendFailedMessage =
