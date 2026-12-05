@@ -2,54 +2,64 @@
 
 import { useEffect, useRef, useState } from "react"
 
-import { placeholderReply } from "@/lib/contact-chat"
-import type { ChatAuthor, ChatMessage } from "@/lib/contact-chat"
-
-const replyDelay = 700
-
-function createMessage(author: ChatAuthor, text: string): ChatMessage {
-  return { id: crypto.randomUUID(), author, text }
-}
+import { contactSteps } from "@/lib/contact-chat"
+import type { ContactAnswers } from "@/lib/contact-chat"
 
 export function useContactChat() {
-  const [messages, setMessages] = useState<ChatMessage[]>([])
-  const [isReplying, setIsReplying] = useState(false)
-  const replyTimer = useRef<number | undefined>(undefined)
+  const [answers, setAnswers] = useState<ContactAnswers>({})
+  const [currentStepIndex, setCurrentStepIndex] = useState(0)
+  const [editingStepId, setEditingStepId] = useState<string | null>(null)
   const threadEnd = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    return () => window.clearTimeout(replyTimer.current)
-  }, [])
+  const hasStarted = currentStepIndex > 0
+  const isComplete = currentStepIndex >= contactSteps.length
+  const answeredSteps = contactSteps.slice(0, currentStepIndex)
+  const editingStep = contactSteps.find((step) => step.id === editingStepId)
+  const currentStep = contactSteps.at(currentStepIndex)
+  const activeStep = editingStep ?? currentStep
 
   useEffect(() => {
-    if (messages.length === 0) {
+    if (!hasStarted || editingStepId !== null) {
       return
     }
 
     threadEnd.current?.scrollIntoView({ block: "end" })
-  }, [messages, isReplying])
+  }, [currentStepIndex, hasStarted, editingStepId])
 
-  function sendMessage(text: string) {
-    const trimmedText = text.trim()
-
-    if (trimmedText === "" || isReplying) {
+  function saveAnswer(answer: string) {
+    if (!activeStep) {
       return
     }
 
-    setMessages((currentMessages) => [...currentMessages, createMessage("visitor", trimmedText)])
-    setIsReplying(true)
+    setAnswers((currentAnswers) => ({ ...currentAnswers, [activeStep.id]: answer }))
 
-    replyTimer.current = window.setTimeout(() => {
-      setMessages((currentMessages) => [...currentMessages, createMessage("david", placeholderReply)])
-      setIsReplying(false)
-    }, replyDelay)
+    if (editingStep) {
+      setEditingStepId(null)
+      return
+    }
+
+    setCurrentStepIndex((index) => index + 1)
+  }
+
+  function startEditing(stepId: string) {
+    setEditingStepId(stepId)
+  }
+
+  function cancelEditing() {
+    setEditingStepId(null)
   }
 
   return {
-    messages,
-    isReplying,
-    hasStarted: messages.length > 0,
+    answers,
+    answeredSteps,
+    currentStep,
+    activeStep,
+    editingStepId,
+    hasStarted,
+    isComplete,
     threadEnd,
-    sendMessage,
+    saveAnswer,
+    startEditing,
+    cancelEditing,
   }
 }

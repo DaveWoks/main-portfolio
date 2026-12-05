@@ -1,16 +1,37 @@
 "use client"
 
+import { Fragment } from "react"
+
 import { ChatComposer } from "@/components/contact/chat-composer"
 import { ChatMessageItem } from "@/components/contact/chat-message-item"
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { useContactChat } from "@/hooks/use-contact-chat"
 import { contactEmail, contactEmailHref } from "@/lib/contact"
-import { contactChatIntro, starterPrompts } from "@/lib/contact-chat"
+import {
+  buildContactEmailHref,
+  completionMessage,
+  contactChatIntro,
+  skippedAnswerText,
+} from "@/lib/contact-chat"
 import { cn } from "@/lib/utils"
 
 export function ContactChat() {
-  const { messages, isReplying, hasStarted, threadEnd, sendMessage } = useContactChat()
+  const {
+    answers,
+    answeredSteps,
+    currentStep,
+    activeStep,
+    editingStepId,
+    hasStarted,
+    isComplete,
+    threadEnd,
+    saveAnswer,
+    startEditing,
+    cancelEditing,
+  } = useContactChat()
+
+  const isEditing = editingStepId !== null
 
   return (
     <section aria-labelledby="contact-chat-heading" className="py-20 sm:py-24 lg:py-32">
@@ -31,26 +52,48 @@ export function ContactChat() {
             </p>
           </header>
 
-          {hasStarted && (
-            <ol aria-label="Conversation" aria-live="polite" className="flex flex-col gap-8">
-              {messages.map((message) => (
-                <ChatMessageItem key={message.id} message={message} />
-              ))}
-              {isReplying && (
-                <li className="animate-in text-sm text-content-muted duration-300 fade-in motion-reduce:animate-none">
-                  David is replying
-                </li>
-              )}
-            </ol>
-          )}
+          <ol aria-label="Conversation" aria-live="polite" className="flex flex-col gap-8">
+            {answeredSteps.map((step) => (
+              <Fragment key={step.id}>
+                <ChatMessageItem author="david" text={step.question} />
+                <ChatMessageItem
+                  author="visitor"
+                  text={answers[step.id] || skippedAnswerText}
+                  editLabel={step.label}
+                  isBeingEdited={step.id === editingStepId}
+                  onEdit={() => startEditing(step.id)}
+                />
+              </Fragment>
+            ))}
+            {currentStep && <ChatMessageItem author="david" text={currentStep.question} />}
+            {isComplete && <ChatMessageItem author="david" text={completionMessage} />}
+          </ol>
 
-          <div className="sticky bottom-24 flex flex-col gap-3 bg-page pt-2">
-            <ChatComposer isDisabled={isReplying} onSend={sendMessage} />
-            <p className="text-center text-sm text-content-muted">
+          <div className="sticky bottom-0 flex flex-col gap-3 bg-page pt-2 pb-24">
+            {activeStep && (
+              <ChatComposer
+                key={`${activeStep.id}-${isEditing}`}
+                step={activeStep}
+                initialValue={answers[activeStep.id] ?? ""}
+                shouldFocus={hasStarted || isEditing}
+                isEditing={isEditing}
+                onSave={saveAnswer}
+                onCancelEdit={cancelEditing}
+              />
+            )}
+            {isComplete && !isEditing && (
+              <Button
+                asChild
+                className="h-10 self-start rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              >
+                <a href={buildContactEmailHref(answers)}>Send to David</a>
+              </Button>
+            )}
+            <p className="text-sm text-content-muted">
               Prefer email?{" "}
               <a
                 href={contactEmailHref}
-                className="rounded-sm text-content-secondary underline-offset-4 transition-colors duration-200 hover:text-content-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
+                className="break-all rounded-sm text-content-secondary underline-offset-4 transition-colors duration-200 hover:text-content-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none"
               >
                 {contactEmail}
               </a>
@@ -58,28 +101,6 @@ export function ContactChat() {
           </div>
 
           {hasStarted && <div ref={threadEnd} aria-hidden="true" className="scroll-mb-24" />}
-
-          {!hasStarted && (
-            <ul aria-label="Suggested questions" className="grid gap-3 sm:grid-cols-2">
-              {starterPrompts.map((starterPrompt) => (
-                <li key={starterPrompt.title}>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => sendMessage(starterPrompt.prompt)}
-                    className="h-auto min-h-10 w-full flex-col items-start gap-1 whitespace-normal rounded-xl border-line bg-transparent px-4 py-3 text-left hover:bg-surface-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand dark:bg-transparent"
-                  >
-                    <span className="text-sm font-medium text-content-primary">
-                      {starterPrompt.title}
-                    </span>
-                    <span className="text-sm font-normal text-content-secondary">
-                      {starterPrompt.prompt}
-                    </span>
-                  </Button>
-                </li>
-              ))}
-            </ul>
-          )}
         </div>
       </Container>
     </section>
