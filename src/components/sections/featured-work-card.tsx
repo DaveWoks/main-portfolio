@@ -14,12 +14,12 @@ export function FeaturedWorkCard({ project, visualNumber }: FeaturedWorkCardProp
   const { handlePointerMove, handlePointerLeave } = usePointerShift()
 
   return (
-    <article
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="grid translate-x-[var(--shift-x,0px)] translate-y-[var(--shift-y,0px)] gap-8 border-t border-line py-12 [transition:scale_300ms_ease-out_80ms,translate_250ms_ease-out] first:border-t-0 hover:scale-[1.015] motion-reduce:translate-none motion-reduce:scale-100 motion-reduce:transition-none lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10"
-    >
-      <div className="relative aspect-[16/10] translate-x-[var(--shift-x,0px)] translate-y-[var(--shift-y,0px)] transition-[translate] duration-300 ease-out motion-reduce:translate-none motion-reduce:transition-none">
+    <article className="grid gap-8 border-t border-line py-12 first:border-t-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10">
+      <div
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        className="relative aspect-[16/10] translate-x-[var(--shift-x,0px)] translate-y-[var(--shift-y,0px)] [transition:scale_300ms_ease-out_80ms,translate_250ms_ease-out] hover:scale-[1.02] motion-reduce:translate-none motion-reduce:scale-100 motion-reduce:transition-none"
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 100 100"
