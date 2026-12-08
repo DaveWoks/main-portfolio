@@ -20,10 +20,14 @@ export function Testimonial() {
             </p>
             <h2
               id="testimonials-heading"
-              className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+              className="mt-6 text-4xl font-medium tracking-tight text-content-primary sm:text-5xl"
             >
-              Placeholder proof headline.
+              Proof, by example.
             </h2>
+            <p className="mt-6 max-w-md text-lg leading-8 text-content-secondary">
+              Founders on what it is like to build a product together, from the first idea to
+              launch.
+            </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Button

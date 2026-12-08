@@ -11,10 +11,10 @@ export function ContactCta() {
             Contact
           </p>
           <h2 className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl">
-            Placeholder contact headline.
+            Have a product in mind? Let&apos;s shape it together.
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
-            Placeholder supporting line inviting founders and teams to start a conversation.
+            I partner with founders and teams to turn early ideas and complex workflows into clear, usable products. Tell me what you are building.
           </p>
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
