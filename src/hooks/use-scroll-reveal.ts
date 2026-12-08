@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 
-// Reveal once a section is 10 percent of the viewport above the bottom edge.
+// Content counts as in view once it passes 10 percent above the bottom edge of the viewport.
 const revealRootMargin = "0px 0px -10% 0px"
 
 export function useScrollReveal<ElementType extends HTMLElement>() {
@@ -15,13 +15,11 @@ export function useScrollReveal<ElementType extends HTMLElement>() {
       return
     }
 
+    // Content stays shown once scrolled past, and hides again when scrolling back up moves it below the viewport.
     const observer = new IntersectionObserver(
       ([entry]) => {
         const isAboveViewport = entry.boundingClientRect.top < 0
-        if (entry.isIntersecting || isAboveViewport) {
-          setIsRevealed(true)
-          observer.disconnect()
-        }
+        setIsRevealed(entry.isIntersecting || isAboveViewport)
       },
       { rootMargin: revealRootMargin },
     )

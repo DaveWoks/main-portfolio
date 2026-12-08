@@ -14,9 +14,7 @@ export default function HomePage() {
       <Reveal>
         <NowStrip />
       </Reveal>
-      <Reveal>
-        <FeaturedWorkPreview />
-      </Reveal>
+      <FeaturedWorkPreview />
       <Reveal>
         <ShapedProducts />
       </Reveal>

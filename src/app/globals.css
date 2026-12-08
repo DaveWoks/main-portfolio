@@ -71,6 +71,20 @@
             transform: translateX(100vw);
         }
     }
+
+    /* Hero entrance on first load: each line rises 32px and fades in. */
+    --animate-rise-in: rise-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @keyframes rise-in {
+        from {
+            opacity: 0;
+            translate: 0 2rem;
+        }
+        to {
+            opacity: 1;
+            translate: 0 0;
+        }
+    }
 }
 
 :root {
@@ -178,6 +192,9 @@
     }
   html {
     @apply font-sans;
+    /* Scrolling settles on the start of the nearest section, just under the 80px navbar. */
+    scroll-snap-type: y proximity;
+    scroll-padding-top: 5rem;
     }
 }
 /* About page: follows the site theme, with very light guide lines. Light mode stays pure white, as in David's mockup. */

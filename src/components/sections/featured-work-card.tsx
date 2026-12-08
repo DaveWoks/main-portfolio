@@ -14,7 +14,7 @@ export function FeaturedWorkCard({ project, visualNumber }: FeaturedWorkCardProp
   const { handlePointerMove, handlePointerLeave } = usePointerShift()
 
   return (
-    <article className="grid gap-8 border-t border-line py-12 first:border-t-0 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10">
+    <article className="grid gap-8 py-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(280px,0.65fr)] lg:gap-10">
       <div
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
