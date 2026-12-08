@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/layout/reveal"
 import { ContactCta } from "@/components/sections/contact-cta"
 import { FeaturedWorkPreview } from "@/components/sections/featured-work-preview"
 import { Hero } from "@/components/sections/hero"
@@ -10,12 +11,18 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <NowStrip />
+      <Reveal effect="rise">
+        <NowStrip />
+      </Reveal>
       <FeaturedWorkPreview />
       <ShapedProducts />
       <HowIWork />
-      <Testimonial />
-      <ContactCta />
+      <Reveal effect="rise">
+        <Testimonial />
+      </Reveal>
+      <Reveal effect="rise">
+        <ContactCta />
+      </Reveal>
     </>
   )
 }

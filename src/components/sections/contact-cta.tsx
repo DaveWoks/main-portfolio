@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { Container } from "@/components/layout/container"
 import { Button } from "@/components/ui/button"
 import { contactEmail, contactEmailHref } from "@/lib/contact"
@@ -22,7 +24,7 @@ export function ContactCta() {
               asChild
               className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              <a href={contactEmailHref}>Let&apos;s Talk</a>
+              <Link href="/contact">Let&apos;s Talk</Link>
             </Button>
             <a
               href={contactEmailHref}

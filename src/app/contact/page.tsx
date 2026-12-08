@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { ContactChat } from "@/components/contact/contact-chat"
+import { Reveal } from "@/components/layout/reveal"
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -9,5 +10,9 @@ export const metadata: Metadata = {
 }
 
 export default function ContactPage() {
-  return <ContactChat />
+  return (
+    <Reveal effect="rise">
+      <ContactChat />
+    </Reveal>
+  )
 }
