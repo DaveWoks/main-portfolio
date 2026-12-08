@@ -3,6 +3,7 @@ import localFont from "next/font/local"
 import type { ReactNode } from "react"
 
 import { NameGutters } from "@/components/layout/name-gutters"
+import { Reveal } from "@/components/layout/reveal"
 import { SiteFooter } from "@/components/layout/site-footer"
 import { FloatingNav } from "@/components/navigation/floating-nav"
 import { Navbar } from "@/components/navigation/navbar"
@@ -45,7 +46,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <div className="mx-auto w-full max-w-frame bg-page transition-colors duration-300 motion-reduce:transition-none">
           <Navbar />
           <main className="min-h-screen">{children}</main>
-          <SiteFooter />
+          <Reveal>
+            <SiteFooter />
+          </Reveal>
           <FloatingNav />
         </div>
       </body>
