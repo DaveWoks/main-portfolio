@@ -1,14 +1,12 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    /* The Suisse trial files lack digits and some punctuation, so Geist fills those characters in. */
-    --font-sans: var(--font-suisse), 'Geist Variable', sans-serif;
+    --font-sans: var(--font-inter), sans-serif;
     --color-page: var(--page);
     --color-surface-1: var(--surface-1);
     --color-surface-2: var(--surface-2);
@@ -186,8 +184,13 @@
   body {
     @apply bg-background text-foreground;
     }
+  /* Inter's largest optical size (32) is Inter Display. */
   html {
     @apply font-sans;
+    font-variation-settings: "opsz" 32;
+    }
+  h1, h2, h3, h4, h5, h6 {
+    @apply lowercase;
     }
 }
 /* About page: follows the site theme, with very light guide lines. Light mode stays pure white, as in David's mockup. */

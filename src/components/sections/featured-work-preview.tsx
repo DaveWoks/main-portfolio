@@ -44,7 +44,7 @@ export function FeaturedWorkPreview() {
         </Container>
       </div>
 
-      <div className="py-20 sm:py-24">
+      <div className="overflow-x-clip py-20 sm:py-24">
         <Container>
           <div>
             {featuredProjects.map((project, index) => (

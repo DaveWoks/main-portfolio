@@ -1,3 +1,4 @@
+import { ChevronRight, MessageCircle } from "lucide-react"
 import Link from "next/link"
 import { connection } from "next/server"
 
@@ -5,6 +6,7 @@ import { Container } from "@/components/layout/container"
 import { Reveal } from "@/components/layout/reveal"
 import { RevealText } from "@/components/layout/reveal-text"
 import { Button } from "@/components/ui/button"
+import { cvHref } from "@/lib/contact"
 import { pickHeroMessage } from "@/lib/hero-messages"
 
 export async function Hero() {
@@ -20,7 +22,7 @@ export async function Hero() {
             Senior Product Designer
           </p>
 
-          <h1 className="mt-6 text-5xl font-semibold tracking-tight [--reveal-delay:300ms] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 text-5xl font-bold tracking-tight [--reveal-delay:300ms] sm:text-6xl lg:text-7xl">
             <RevealText text={heroMessage.headline} />
           </h1>
 
@@ -33,7 +35,10 @@ export async function Hero() {
               asChild
               className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
-              <Link href="/contact">Let&apos;s talk</Link>
+              <Link href="/contact">
+                <MessageCircle aria-hidden="true" />
+                Let&apos;s talk
+              </Link>
             </Button>
 
             <Button
@@ -42,6 +47,20 @@ export async function Hero() {
               className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
             >
               <Link href="/work">View my work</Link>
+            </Button>
+
+            <Button
+              asChild
+              variant="ghost"
+              className="h-10 rounded-xl px-4 text-content-muted hover:bg-transparent hover:text-content-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+            >
+              <a href={cvHref} download>
+                Download my Resume
+                <ChevronRight
+                  aria-hidden="true"
+                  className="transition-transform duration-200 group-hover/button:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </a>
             </Button>
           </div>
         </Reveal>

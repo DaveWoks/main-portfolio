@@ -19,7 +19,7 @@ export function Testimonial() {
             </p>
             <h2
               id="testimonials-heading"
-              className="mt-6 text-4xl font-medium tracking-tight text-content-primary sm:text-5xl"
+              className="mt-6 text-4xl font-bold tracking-tight text-content-primary sm:text-5xl"
             >
               Proof, by example.
             </h2>
