@@ -62,6 +62,16 @@
     --container-frame: 120rem;
     --breakpoint-frame: 120rem;
     --animate-name-drift: name-drift linear infinite;
+    --animate-testimonial-progress: testimonial-progress 10s linear forwards;
+
+    @keyframes testimonial-progress {
+        from {
+            transform: scaleX(0);
+        }
+        to {
+            transform: scaleX(1);
+        }
+    }
 
     @keyframes name-drift {
         from {
