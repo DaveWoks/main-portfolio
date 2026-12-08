@@ -1,25 +1,51 @@
-import { Container } from "@/components/layout/container"
+import Link from "next/link"
 
-const testimonial = {
-  quote:
-    "Placeholder founder quote. This will be replaced with a real testimonial about working with Dave Woks.",
-  name: "Founder name",
-  title: "Founder, Company",
-}
+import { Container } from "@/components/layout/container"
+import { TestimonialTabs } from "@/components/sections/testimonial-tabs"
+import { Button } from "@/components/ui/button"
+import { contactEmailHref } from "@/lib/contact"
 
 export function Testimonial() {
   return (
-    <section aria-label="Testimonial" className="border-y border-line py-20 sm:py-24 lg:py-32">
+    <section
+      id="testimonials"
+      aria-labelledby="testimonials-heading"
+      className="border-y border-line py-20 sm:py-24 lg:py-32"
+    >
       <Container>
-        <figure className="max-w-4xl">
-          <blockquote className="text-2xl font-medium leading-snug tracking-tight text-content-primary sm:text-3xl lg:text-4xl">
-            &ldquo;{testimonial.quote}&rdquo;
-          </blockquote>
-          <figcaption className="mt-8 text-base text-content-secondary">
-            <span className="font-medium text-content-primary">{testimonial.name}</span>
-            <span className="text-content-muted">, {testimonial.title}</span>
-          </figcaption>
-        </figure>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-5">
+            <p className="text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
+              Testimonials
+            </p>
+            <h2
+              id="testimonials-heading"
+              className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+            >
+              Placeholder proof headline.
+            </h2>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Button
+                asChild
+                className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+              >
+                <a href={contactEmailHref}>Let&apos;s talk</a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-10 rounded-xl border-line bg-transparent px-4 text-content-secondary hover:bg-transparent hover:text-content-primary"
+              >
+                <Link href="/work">View my work</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <TestimonialTabs />
+          </div>
+        </div>
       </Container>
     </section>
   )
