@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 
-import { Reveal } from "@/components/layout/reveal"
 import { SectionShell } from "@/components/layout/section-shell"
 
 export const metadata: Metadata = {
@@ -9,12 +8,10 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <Reveal>
-      <SectionShell id="work-page" title="Work">
-        <p className="text-content-secondary">
-          Placeholder content.
-        </p>
-      </SectionShell>
-    </Reveal>
+    <SectionShell id="work-page" title="Work">
+      <p className="text-content-secondary">
+        Placeholder content.
+      </p>
+    </SectionShell>
   )
 }

@@ -46,7 +46,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <div className="mx-auto w-full max-w-frame bg-page transition-colors duration-300 motion-reduce:transition-none">
           <Navbar />
           <main className="min-h-screen">{children}</main>
-          <Reveal>
+          <Reveal effect="rise">
             <SiteFooter />
           </Reveal>
           <FloatingNav />

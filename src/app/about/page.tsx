@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 
 import { Reveal } from "@/components/layout/reveal"
+import { RevealText } from "@/components/layout/reveal-text"
 import { Button } from "@/components/ui/button"
 import { contactEmailHref, cvHref } from "@/lib/contact"
 import { experience, focusAreas } from "@/lib/profile"
@@ -71,24 +72,24 @@ export default function AboutPage() {
         <div className="px-5 pt-8 pb-20 sm:px-6 sm:pb-24 lg:relative lg:-mt-[57.45%] lg:mr-[7%] lg:ml-[58.6%] lg:px-0 lg:pt-[35%] lg:pb-32">
           <Reveal>
             <section aria-label="Introduction">
-              <p className="max-w-2xl text-base text-content-muted">
+              <p className="reveal-rise max-w-2xl text-base text-content-muted">
                 My name is Wokoma David. You can call me{" "}
                 <strong className="mt-1 block text-[14.5vw] font-bold leading-none tracking-[-0.06em] text-content-primary lg:mt-0 lg:inline lg:text-base lg:font-semibold lg:leading-normal lg:tracking-normal">
                   Dave Woks.
                 </strong>
               </p>
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-content-secondary lg:mt-4">
+              <p className="reveal-rise mt-8 max-w-2xl text-lg leading-8 text-content-secondary [--reveal-delay:100ms] lg:mt-4">
                 Senior Product Designer with over five years of experience designing SaaS products
                 across commerce, digital identity, and legal technology. I partner with founders and
                 engineering teams to turn complex business challenges into intuitive, scalable
                 products.
               </p>
-              <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">
+              <p className="reveal-rise mt-6 max-w-2xl text-lg leading-8 text-content-secondary [--reveal-delay:200ms]">
                 I trained as a civil engineer before moving into product design, and I still
                 approach products the same way, structure first.
               </p>
 
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <div className="reveal-rise mt-10 flex flex-col gap-3 [--reveal-delay:300ms] sm:flex-row">
                 <Button
                   asChild
                   className="h-10 rounded-xl bg-brand px-4 text-white hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
@@ -114,9 +115,9 @@ export default function AboutPage() {
                 id="focus-heading"
                 className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
               >
-                What I focus on
+                <RevealText text="What I focus on" />
               </h2>
-              <ul className="mt-8 flex flex-wrap gap-3">
+              <ul className="reveal-rise mt-8 flex flex-wrap gap-3 [--reveal-delay:500ms]">
                 {focusAreas.map((area) => (
                   <li
                     key={area}
@@ -135,9 +136,9 @@ export default function AboutPage() {
                 id="experience-heading"
                 className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
               >
-                Experience
+                <RevealText text="Experience" />
               </h2>
-              <ol className="mt-8">
+              <ol className="reveal-rise mt-8 [--reveal-delay:500ms]">
                 {experience.map((item) => (
                   <li key={item.organization} className="border-t border-line py-8">
                     <p className="text-sm text-content-muted">{item.period}</p>
@@ -167,9 +168,9 @@ export default function AboutPage() {
                 id="education-heading"
                 className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
               >
-                Education
+                <RevealText text="Education" />
               </h2>
-              <div className="mt-8 border-t border-line pt-8">
+              <div className="reveal-rise mt-8 border-t border-line pt-8 [--reveal-delay:500ms]">
                 <p className="text-sm text-content-muted">2015 to 2020</p>
                 <h3 className="mt-2 text-2xl font-semibold tracking-tight text-content-primary">
                   B.Eng. Civil Engineering

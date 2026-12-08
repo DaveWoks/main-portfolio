@@ -2,6 +2,7 @@ import Link from "next/link"
 
 import { Container } from "@/components/layout/container"
 import { Reveal } from "@/components/layout/reveal"
+import { RevealText } from "@/components/layout/reveal-text"
 import { FeaturedWorkCard } from "@/components/sections/featured-work-card"
 import { Button } from "@/components/ui/button"
 import { featuredProjects } from "@/lib/projects"
@@ -14,7 +15,7 @@ export function FeaturedWorkPreview() {
           <Reveal>
             <div className="relative min-h-[360px] sm:min-h-[460px] lg:min-h-[500px]">
               <p className="absolute left-1/2 top-8 z-10 -translate-x-1/2 text-center text-sm font-medium uppercase tracking-[0.24em] text-content-muted sm:top-10 lg:top-12">
-                Selected Work
+                <span className="reveal-rise block">Selected Work</span>
               </p>
 
               <p
@@ -29,10 +30,10 @@ export function FeaturedWorkPreview() {
               <div className="relative z-10 flex min-h-[280px] items-center justify-center text-center sm:min-h-[320px] lg:min-h-[360px]">
                 <div className="mx-auto max-w-3xl">
                   <p className="mt-80 text-2xl font-semibold leading-tight text-content-primary sm:mt-92 sm:text-3xl lg:mt-100">
-                    Selected proof of product thinking, systems, and execution.
+                    <RevealText text="Selected proof of product thinking, systems, and execution." />
                   </p>
 
-                  <p className="mt-4 text-base leading-7 text-content-secondary">
+                  <p className="reveal-rise mt-4 text-base leading-7 text-content-secondary [--reveal-delay:900ms]">
                     A concise preview of the work, decisions, and outcomes behind
                     the full case studies.
                   </p>
@@ -49,6 +50,7 @@ export function FeaturedWorkPreview() {
             {featuredProjects.map((project, index) => (
               <Reveal
                 key={project.name}
+                effect="card"
                 className="border-t border-line first:border-t-0"
               >
                 <FeaturedWorkCard project={project} visualNumber={index + 1} />
@@ -56,7 +58,7 @@ export function FeaturedWorkPreview() {
             ))}
           </div>
 
-          <Reveal className="border-t border-line pt-12">
+          <Reveal effect="rise" className="border-t border-line pt-12">
             <Button asChild>
               <Link href="/work">
                 View All Work

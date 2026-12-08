@@ -11,20 +11,16 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Reveal>
+      <Reveal effect="rise">
         <NowStrip />
       </Reveal>
       <FeaturedWorkPreview />
-      <Reveal>
-        <ShapedProducts />
-      </Reveal>
-      <Reveal>
-        <HowIWork />
-      </Reveal>
-      <Reveal>
+      <ShapedProducts />
+      <HowIWork />
+      <Reveal effect="rise">
         <Testimonial />
       </Reveal>
-      <Reveal>
+      <Reveal effect="rise">
         <ContactCta />
       </Reveal>
     </>
