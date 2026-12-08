@@ -9,7 +9,7 @@ export function NowStrip() {
         <ul className="grid gap-4 md:grid-cols-3">
           {nowItems.map((item) => (
             <li key={item.label}>
-              <Card className="h-full gap-2 rounded-xl bg-surface-1 p-6 text-content-primary ring-line">
+              <Card className="h-full gap-2 rounded-xl bg-surface-1 p-6 text-content-primary ring-0">
                 <div className="flex items-center gap-2">
                   <item.icon aria-hidden="true" className="size-4 text-brand" strokeWidth={1.75} />
                   <p className="text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
