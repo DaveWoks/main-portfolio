@@ -113,7 +113,7 @@ export default function AboutPage() {
             <section aria-labelledby="focus-heading" className="mt-16 sm:mt-20">
               <h2
                 id="focus-heading"
-                className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+                className="text-4xl font-bold tracking-tight text-content-primary sm:text-5xl"
               >
                 <RevealText text="What I focus on" />
               </h2>
@@ -134,7 +134,7 @@ export default function AboutPage() {
             <section aria-labelledby="experience-heading" className="mt-16 sm:mt-20">
               <h2
                 id="experience-heading"
-                className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+                className="text-4xl font-bold tracking-tight text-content-primary sm:text-5xl"
               >
                 <RevealText text="Experience" />
               </h2>
@@ -142,7 +142,7 @@ export default function AboutPage() {
                 {experience.map((item) => (
                   <li key={item.organization} className="border-t border-line py-8">
                     <p className="text-sm text-content-muted">{item.period}</p>
-                    <h3 className="mt-2 text-2xl font-semibold tracking-tight text-content-primary">
+                    <h3 className="mt-2 text-2xl font-bold tracking-tight text-content-primary">
                       {item.role}, {item.organization}
                     </h3>
                     <p className="mt-3 text-base leading-7 text-content-secondary">{item.summary}</p>
@@ -166,13 +166,13 @@ export default function AboutPage() {
             <section aria-labelledby="education-heading" className="mt-16 sm:mt-20">
               <h2
                 id="education-heading"
-                className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl"
+                className="text-4xl font-bold tracking-tight text-content-primary sm:text-5xl"
               >
                 <RevealText text="Education" />
               </h2>
               <div className="reveal-rise mt-8 border-t border-line pt-8 [--reveal-delay:500ms]">
                 <p className="text-sm text-content-muted">2015 to 2020</p>
-                <h3 className="mt-2 text-2xl font-semibold tracking-tight text-content-primary">
+                <h3 className="mt-2 text-2xl font-bold tracking-tight text-content-primary">
                   B.Eng. Civil Engineering
                 </h3>
               </div>

@@ -12,7 +12,7 @@ export function ContactCta() {
           <p className="text-sm font-medium uppercase tracking-[0.24em] text-content-muted">
             Contact
           </p>
-          <h2 className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl">
+          <h2 className="mt-6 text-4xl font-bold tracking-tight text-content-primary sm:text-5xl">
             Have a product in mind? Let&apos;s shape it together.
           </h2>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-content-secondary">

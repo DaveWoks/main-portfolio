@@ -44,7 +44,7 @@ export function FeaturedWorkCard({ project, visualNumber }: FeaturedWorkCardProp
             {project.category}
           </p>
 
-          <h3 className="mt-4 text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl">
+          <h3 className="mt-4 text-2xl font-bold tracking-tight text-content-primary sm:text-3xl">
             {project.name}
           </h3>
 

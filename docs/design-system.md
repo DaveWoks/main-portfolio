@@ -88,19 +88,19 @@ Accent should be used sparingly.
 
 # Typography
 
-## Heading Font
+## Font
 
-Geist
+Inter Display, used site-wide for headings and body.
 
-Fallback:
-
-Inter Tight
+Loaded through `next/font/google` as Inter with the optical size axis, set to its display size (`opsz` 32).
 
 ---
 
-## Body Font
+## Headings
 
-Inter
+Every heading is lowercase and bold (700).
+
+Lowercase is applied in CSS (`text-transform`), so the copy keeps its normal casing for screen readers and search.
 
 ---
 

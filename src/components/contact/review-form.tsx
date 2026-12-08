@@ -115,7 +115,7 @@ export function ReviewForm({ initialAnswers, isSending, failureMessage, onSubmit
       aria-label="Review your answers"
       className="flex animate-in flex-col gap-8 rounded-2xl border border-line bg-surface-1/40 p-6 duration-300 fade-in slide-in-from-bottom-2 motion-reduce:animate-none sm:p-8"
     >
-      <h2 className="text-2xl font-semibold tracking-tight text-content-primary sm:text-3xl">
+      <h2 className="text-2xl font-bold tracking-tight text-content-primary sm:text-3xl">
         Your answers
       </h2>
 

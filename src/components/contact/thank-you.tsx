@@ -45,7 +45,7 @@ export function ThankYou({ visitorName, visitorEmail }: ThankYouProps) {
         <h2
           className={cn(
             enterClassName,
-            "mt-4 text-4xl font-semibold tracking-tight text-content-primary delay-200 sm:text-5xl"
+            "mt-4 text-4xl font-bold tracking-tight text-content-primary delay-200 sm:text-5xl"
           )}
         >
           Thanks, {firstName}. You are on David&apos;s list.

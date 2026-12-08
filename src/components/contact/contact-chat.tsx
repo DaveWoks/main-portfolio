@@ -89,7 +89,7 @@ export function ContactChat() {
             </p>
             <h1
               id="contact-chat-heading"
-              className="mt-6 text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl lg:text-6xl"
+              className="mt-6 text-4xl font-bold tracking-tight text-content-primary sm:text-5xl lg:text-6xl"
             >
               {contactChatIntro.headline}
             </h1>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import localFont from "next/font/local"
+import { Inter } from "next/font/google"
 import type { ReactNode } from "react"
 
 import { NameGutters } from "@/components/layout/name-gutters"
@@ -11,14 +11,10 @@ import { themeInitScript } from "@/lib/theme"
 
 import "./globals.css"
 
-const suisseIntl = localFont({
-  src: [
-    { path: "./fonts/suisse-intl-regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/suisse-intl-medium.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/suisse-intl-semibold.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/suisse-intl-bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-suisse",
+const inter = Inter({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-inter",
   display: "swap",
 })
 
@@ -37,7 +33,7 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={suisseIntl.variable} suppressHydrationWarning>
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>

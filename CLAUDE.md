@@ -10,7 +10,7 @@ read and maintain. Follow every rule below. When a rule conflicts with a quick s
 
 - Repo: github.com/DaveWoks/main-portfolio
 - Hosting: Vercel, deployed automatically from the `main` branch (preview URLs for other branches). GitHub Pages is no longer used.
-- Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui (radix-nova style), lucide-react, Geist Variable font.
+- Stack: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui (radix-nova style), lucide-react, Inter Display font (next/font/google).
 - Vite and react-router-dom were removed. Never import them or suggest Vite config.
 - Tailwind v4: no `tailwind.config.js`. PostCSS is set up in `postcss.config.mjs`; theme tokens live in `src/app/globals.css` inside `@theme inline`.
 - Path alias: `@/` maps to `src/`. Always import with `@/`, never with `../../`.
@@ -103,10 +103,9 @@ Then write `bg-surface-1`, `bg-brand hover:bg-brand-hover`, never `bg-[#3B82F6]`
 
 ### Typography
 
-- Headings: Geist (installed as `@fontsource-variable/geist`, already the `font-sans` default). Fallback Inter Tight.
-- Body: Inter is specified in the docs but not installed. Geist is used everywhere for now. Do not add Inter without asking.
+- Font: Inter Display everywhere, loaded in `layout.tsx` with `next/font/google` (Inter, `opsz` axis) and set to the display optical size in `globals.css`. It is the `font-sans` default.
 - Weights: 400, 500, 600, 700 only. Avoid 100, 200, 800, 900.
-- Headings use `font-semibold tracking-tight`.
+- Headings use `font-bold tracking-tight` and are lowercase. A base rule in `globals.css` lowercases every `h1` to `h6`, so write heading copy in normal case.
 
 | Level | Spec | Tailwind |
 |---|---|---|
@@ -261,7 +260,7 @@ export function ProjectCard({ title, summary, outcome, href }: ProjectCardProps)
       href={href}
       className="block rounded-2xl border border-white/10 bg-surface-1 p-6 transition-colors duration-200 hover:border-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand motion-reduce:transition-none sm:p-8"
     >
-      <h3 className="text-2xl font-semibold tracking-tight text-white">{title}</h3>
+      <h3 className="text-2xl font-bold tracking-tight text-white">{title}</h3>
       <p className="mt-3 text-base leading-7 text-zinc-400">{summary}</p>
       <p className="mt-6 text-sm font-medium text-zinc-500">{outcome}</p>
     </Link>

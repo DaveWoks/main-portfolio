@@ -8,7 +8,7 @@ export function HowIWork() {
         {processSteps.map((step, index) => (
           <li key={step.title} className="border-t border-line pt-6">
             <p className="text-sm font-medium text-content-muted">0{index + 1}</p>
-            <h3 className="mt-4 text-2xl font-semibold tracking-tight text-content-primary">
+            <h3 className="mt-4 text-2xl font-bold tracking-tight text-content-primary">
               {step.title}
             </h3>
             <p className="mt-3 text-base leading-7 text-content-secondary">{step.description}</p>

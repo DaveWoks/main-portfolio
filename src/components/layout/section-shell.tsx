@@ -16,7 +16,7 @@ export function SectionShell({ id, title, children }: SectionShellProps) {
       <Container>
         <Reveal>
           <div className="mb-10">
-            <h2 className="text-4xl font-semibold tracking-tight text-content-primary sm:text-5xl">
+            <h2 className="text-4xl font-bold tracking-tight text-content-primary sm:text-5xl">
               <RevealText text={title} />
             </h2>
           </div>

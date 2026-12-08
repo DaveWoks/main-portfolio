@@ -20,7 +20,7 @@ export async function Hero() {
             Senior Product Designer
           </p>
 
-          <h1 className="mt-6 text-5xl font-semibold tracking-tight [--reveal-delay:300ms] sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 text-5xl font-bold tracking-tight [--reveal-delay:300ms] sm:text-6xl lg:text-7xl">
             <RevealText text={heroMessage.headline} />
           </h1>
 
